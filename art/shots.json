@@ -134,7 +134,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "A volunteer's hands in purple sleeves hold out a new brown cardboard carrying box with its top flaps open and a few small round air holes on its side. The box is empty inside. Warm yellow light. The orange tabby cat looks at the box from the bottom corner of the picture. The volunteer's sleeves are purple."
+   "prompt": "In a shelter room, on the floor outside an open cage door: a well-worn brown cardboard box with its top flaps open sits on the floor, empty inside. Next to it stands a big hard plastic pet carrier with a sky-blue plastic shell, a carry handle on top and a square metal wire grille door at the front, its grille door open. A volunteer's hands in purple sleeves are just setting the cardboard box down; at the other side, legs in blue jeans and a hand in a bright sunflower yellow sleeve rest on the carrier's handle. The orange tabby cat stands on the floor beside the cardboard box, looking into it. Cool blue walls with warm yellow light. The volunteer's sleeves are purple; the new owner's sleeves are bright sunflower yellow."
   },
   {
    "id": "d_carried",
@@ -142,7 +142,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "View from inside a closed cardboard box: dark brown crayon walls all around, little round air holes letting in dots and beams of warm yellow light. The orange tabby cat curled up at the bottom of the box, looking up at the dots of light. Outside the holes, just warm blurry colors."
+   "prompt": "View from inside an open-topped cardboard box that sits inside a big hard plastic pet carrier with a sky-blue plastic shell, a carry handle on top and a square metal wire grille door at the front: the orange tabby cat curled up at the bottom of the brown cardboard box, looking up; above the box edges, the blue plastic inside walls of the carrier, and at the front the square wire grille door, closed, with warm yellow light coming through the grille in little squares. Cozy, warm, safe feeling."
   },
   {
    "id": "d_car",
@@ -150,7 +150,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "Inside a car: a brown cardboard box with air holes sits on a person's lap; two hands rest gently on top of the box. Through the car window behind, streaks of passing street lights and trees drawn as wobbly crayon lines. The orange tabby cat's eye peeks through one air hole. Warm colors. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+   "prompt": "Inside a car: a big hard plastic pet carrier with a sky-blue plastic shell, a carry handle on top and a square metal wire grille door at the front sits on a person's lap, grille door facing us; through the grille, a brown cardboard box is visible inside the carrier, and the orange tabby cat peeks over the box edge with round eyes. Two hands rest gently on top of the carrier. Through the car window behind, streaks of passing street lights and trees drawn as wobbly crayon lines. Warm colors. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
   },
   {
    "id": "d_newroom",
@@ -158,7 +158,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "A small new rented room on moving day, evening: a striped rug, a standing lamp glowing warm yellow, a green potted plant, a few unopened moving boxes against the wall. In the middle of the rug, an opened cardboard box with air holes; the orange tabby cat sits inside it, looking up. A kneeling person's knees and hands are next to the box. Warm orange light everywhere. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+   "prompt": "A small new rented room on moving day, evening: a striped rug, a standing lamp glowing warm yellow, a green potted plant, a few unopened moving boxes taped shut against the wall. On the rug, a big hard plastic pet carrier with a sky-blue plastic shell, a carry handle on top and a square metal wire grille door at the front with its grille door open; next to it, a brown cardboard box just lifted out of the carrier and set down on the rug by two hands; the orange tabby cat sits inside the cardboard box, looking up. A kneeling person's knees in blue jeans next to the box. Warm orange light everywhere. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
   },
   {
    "id": "d_name",
