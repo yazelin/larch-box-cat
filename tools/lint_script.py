@@ -4,7 +4,7 @@
 import re, sys
 
 SPEAKERS = ("主人", "主人二", "阿嬤", "志工", "新主人")
-MAX_HUMAN = 15
+MAX_HUMAN = 20  # 12-06 加長：認養諮詢兩句、新家兩句，照台北認養流程與新貓照護資料
 MAX_LEN = 60
 BANNED_IN_CAT = ("收容所", "領養", "認養", "租約", "房東", "動保")
 HALF = re.compile(r"[,.!?:;]")
