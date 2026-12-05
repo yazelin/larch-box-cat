@@ -448,6 +448,77 @@
     "art/cg/cat_ref.png"
    ],
    "prompt": "Close-up, a tense careful first try: the orange tabby cat inside a cardboard box pushes only the tip of her pink nose a tiny bit past the box opening toward a still human fingertip. Her ears are flattened back, her eyes are wide open and round, her body stays deep inside the box, one front paw frozen at the box edge. The human hand with a purple sleeve rests motionless, held low and open, a short gap still between nose and finger. Cool quiet soft blue crayon background, plain strokes, a hushed holding-breath mood. The volunteer's sleeves are purple. Seen slightly from the side at the cat's eye level."
+  },
+  {
+   "id": "f_boxes",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "A year later in the new home living room (sofa, a standing lamp, a green potted plant, a bookshelf being emptied): many brown cardboard moving boxes, some taped shut, flat folded cardboard sheets leaning on the wall. A person kneels on the floor taping the bottom of a new box with a roll of brown tape; we see only legs in blue jeans and hands in yellow sleeves. The orange tabby cat watches from behind the sofa, only her head showing, ears turned back, eyes wide, worried. Seen low at the cat's eye level. Afternoon light. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+  },
+  {
+   "id": "f_hide",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "View from deep under a bed, looking out: the orange tabby cat crouches flat at the very back in the dark under the bed, ears pressed back, eyes wide and round with fear, mouth closed, body tense; at the bed's edge on the floor a full bowl of dry cat food, untouched; beyond the bed, on the floor of the bedroom, a person lies on their stomach looking under the bed: we see only two hands in yellow sleeves resting flat on the floor next to the bowl, not reaching in. Moving boxes in the background. Dim, quiet. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+  },
+  {
+   "id": "f_mybox",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_name.png"
+   ],
+   "prompt": "Night in a bedroom lit by moonlight from the window: next to the bed stands her own cardboard box: a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image, open and empty except for an old blue-and-white striped towel inside; the red scribbles are a little faded. The orange tabby cat stands beside it with her head poking into the box, sniffing the towel. Through the open bedroom door, a dark living room full of taped-shut moving boxes stacked up. No people. Dark blue night colors, soft moonlight on the box."
+  },
+  {
+   "id": "f_feet",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_name.png"
+   ],
+   "prompt": "Moving day, seen from under a bed at floor level: the front door far away is wide open with daylight; many pairs of legs of movers in dark green work shirts with dark green sleeves, grey work trousers and work boots walk across the empty floor carrying taped cardboard boxes out; a sofa being carried out. In the foreground near the bed stands her own cardboard box: a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image, open and empty with an old blue-and-white striped towel inside. The orange tabby cat's eyes and ears peek from the dark under the bed edge. Busy, a little scary."
+  },
+  {
+   "id": "f_climb",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_name.png"
+   ],
+   "prompt": "Close view near the floor in an almost empty bedroom: the orange tabby cat calmly steps into her own cardboard box: a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image by herself, front paws already on the old blue-and-white striped towel inside, ears up, mouth closed, eyes calm and steady, a quiet determined look. Bare floor around, morning light from the window."
+  },
+  {
+   "id": "f_lift",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_name.png",
+    "art/cg/d_carried.png"
+   ],
+   "prompt": "Two hands in yellow sleeves lift the whole a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image with the orange tabby cat sitting inside it, lowering the box into an open big hard plastic pet carrier with a sky-blue shell and a square metal wire grille door, exactly like the carrier in the fourth reference image. The cat sits calmly in the box looking up at the hands. Empty room behind, door open with daylight. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+  },
+  {
+   "id": "f_car",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_carried.png"
+   ],
+   "prompt": "Inside a car, the back seat, seen from inside the car: the sky-blue hard plastic pet carrier with a square metal wire grille door sits alone on the back seat, a grey seat belt buckled across it. Through the grille we see the orange tabby cat sitting in a brown cardboard box inside the carrier, looking out, calm. The car's side door is open; from outside the open door one hand in a yellow sleeve reaches in and rests on top of the carrier's grille door; the person's body stays outside the car. Through the car's rear window, only stacked cardboard boxes, no people. Warm daylight. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater); this person is the new owner."
+  },
+  {
+   "id": "f_newhome",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_name.png"
+   ],
+   "prompt": "A new, different home: a sunny empty room with a big window, many taped-shut moving boxes stacked against the wall. By the window, sunlight falls on her own cardboard box: a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image, open, the only open box in the room. The orange tabby cat has just stepped out of it onto the new wooden floor and looks back at her box. A person sits on the floor nearby opening a second box with their hands; we see legs in blue jeans and hands in yellow sleeves. Warm, calm, safe. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
   }
  ]
 }
