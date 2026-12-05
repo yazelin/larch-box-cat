@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""把 script/script.md 編成 Larch 專案 JSON。用法：python3 vn/build.py [--remote]
+讀 vn/assets.json（鍵 cg/<id>、bgm/<key>、sfx/<key>；值為本機相對路徑或 https 網址）。
+本機版輸出 vn/project.json；--remote 時讀 vn/media.json 把本機路徑換成雲端網址，輸出 vn/project_remote.json。
+相同輸入產生相同輸出（沒有時間戳、沒有亂數）。格式見 docs/script-format.md。"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+V = ROOT / "vn"
+TITLE = "帶我一起走"
+DESC = "一隻被搬家留下的橘貓，從一個紙箱，搬到另一個紙箱。改編自幾則真實的新聞。"
+NAMES = {"主人": "主人", "主人二": "另一個主人", "阿嬤": "阿嬤", "志工": "早上來的人", "新主人": "蹲很久的人"}
+CHAR_IDS = {"主人": "owner", "主人二": "owner2", "阿嬤": "grandma", "志工": "volunteer", "新主人": "adopter"}
+PROMPTS = {"box": "門邊的箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。"}
+VARS = ("trust", "shy")
+
+SCENE = re.compile(r"^## ([A-Z][0-9A-Za-z]*)\s+(.+)$")
+TAG = re.compile(r"^\[(\w+):(.*)\]$")
+OPT = re.compile(r"^- (.+?) -> (\S+)$")
+SAY = re.compile(r"^(" + "|".join(NAMES) + r")：(.+)$")
+COND = re.compile(r"^(\w+)>=(\d+)\s*->\s*(\S+)$")
+
+
+def parse(path):
+    scenes = []
+    for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = raw.strip()
+        if not s or s.startswith("<!--") or s.startswith("# "):
+            continue
+        m = SCENE.match(s)
+        if m:
+            scenes.append({"id": m[1], "title": m[2], "items": []}); continue
+        items = scenes[-1]["items"]
+        m = TAG.match(s)
+        if m:
+            k, v = m[1], m[2].strip()
+            if k == "choice":
+                items.append(("choice", v, []))
+            elif k == "if":
+                c = COND.match(v)
+                if not c: raise SystemExit(f"{n}: 看不懂的條件 {v}")
+                items.append(("if", c[1], int(c[2]), c[3]))
+            elif k == "set":
+                var, _, num = v.partition("+")
+                items.append(("set", var.strip(), int(num or 1)))
+            elif k in ("cg", "bgm", "sfx", "goto"):
+                items.append((k, v))
+            else:
+                raise SystemExit(f"{n}: 不認得的標記 {k}")
+            continue
+        m = OPT.match(s)
+        if m:
+            items[-1][2].append((m[1], m[2])); continue
+        m = SAY.match(s)
+        items.append(("line", m[1] if m else None, m[2] if m else s, n))
+    return scenes
+
+
+def compile_project(scenes, A):
+    nodes, edges = [], []
+    first, cur_cg, pend = {}, "", {"bgm": None, "sfx": None, "set": []}
+    tails = []          # 上一張卡等著接到「下一張」的出口：[(card_id, handle)]
+    pending_if = []     # 等著接到目標場的條件：[(card_id, var, n, target)]
+    gotos = []          # [(card_id, handle, target)]
+
+    def edge(src, dst, handle=None, cond=None):
+        e = {"id": f"e-{src}-{dst}-{len(edges):03d}", "source": src, "target": dst}
+        if handle: e["sourceHandle"] = handle
+        if cond: e["data"] = {"condition": cond}
+        edges.append(e)
+
+    def add(card_id, data):
+        nonlocal tails
+        nodes.append({"id": card_id, "type": "story", "position": {"x": 0, "y": 0}, "data": data})
+        for src, h in tails:
+            edge(src, card_id, h)
+        tails = []
+
+    for sc in scenes:
+        seq = 0
+        for it in sc["items"]:
+            k = it[0]
+            if k == "cg":
+                cur_cg = A.get(f"cg/{it[1]}", "")
+            elif k in ("bgm", "sfx"):
+                pend[k] = A.get(f"{k}/{it[1]}", "")
+            elif k == "set":
+                pend["set"].append({"kind": "add", "variable": it[1], "value": it[2]})
+            elif k == "if":
+                src = nodes[-1]["id"]
+                if not tails or tails[0][0] != src:
+                    raise SystemExit(f"{sc['id']}：[if] 前面沒有卡")
+                pending_if.append((src, it[1], it[2], it[3]))
+            elif k == "goto":
+                for src, h in tails:
+                    gotos.append((src, h, it[1]))
+                tails = []
+            elif k == "choice":
+                seq += 1; cid = f"{sc['id']}-{seq:03d}"
+                key = re.sub(r"\d+$", "", it[1])
+                data = {"type": "choice", "title": f"{sc['id']} {sc['title']}", "text": PROMPTS[key],
+                        "speaker": "我", "characterId": "character-me",
+                        "choices": [t for t, _ in it[2]], "choiceMode": "branch", "choicePlacement": "center",
+                        "choiceConditions": [None] * len(it[2]), "choiceLinks": [None] * len(it[2]),
+                        "background": cur_cg, "stage": {"actors": []}, "characterLayers": []}
+                add(cid, data); first.setdefault(sc["id"], cid)
+                for i, (_, target) in enumerate(it[2]):
+                    gotos.append((cid, f"choice-{i}", target))
+                tails = []
+            elif k == "line":
+                _, who, text, ln = it
+                seq += 1; cid = f"{sc['id']}-{seq:03d}"
+                speaker = NAMES[who] if who else "我"
+                line = {"id": "l0", "speaker": speaker, "characterId": f"character-{CHAR_IDS[who] if who else 'me'}",
+                        "text": text, "narration": who is None, "background": cur_cg, "stage": {"actors": []}}
+                data = {"type": "dialogue", "title": f"{sc['id']} {sc['title']}", **{x: y for x, y in line.items() if x != "id"},
+                        "dialogueLines": [line], "characterLayers": [], "source": {"file": "script/script.md", "line": ln}}
+                if pend["bgm"]:
+                    data["bgm"] = line["bgm"] = pend["bgm"]; data["bgmLoop"] = True; data["bgmVolume"] = 0.5
+                if pend["sfx"]:
+                    data["sfxUrl"] = line["sfxUrl"] = pend["sfx"]
+                if pend["set"]:
+                    data["type"] = "setVariable"; data["variableOps"] = pend["set"]
+                pend = {"bgm": None, "sfx": None, "set": []}
+                add(cid, data); first.setdefault(sc["id"], cid)
+                # 條件邊在預設邊之前（播放器先判有條件的，第一條無條件的當預設）
+                tails = [(cid, None)]
+        # 場尾沒有 goto：接到下一場（由下一張 add 的卡接上）
+    # 條件邊與跳轉
+    cond_edges = [(src, f"{t}", {"kind": "variable", "variable": v, "op": "gte", "value": n}) for src, v, n, t in pending_if]
+    final = []
+    for src, h, t in gotos:
+        if t == "@end": continue
+        final.append((src, h, t, None))
+    for src, t, c in cond_edges:
+        final.append((src, None, t, c))
+    for src, h, t, c in final:
+        if t not in first: raise SystemExit(f"跳轉目標沒有卡：{t}")
+        edge(src, first[t], h, c)
+    # 條件邊排到同一來源的無條件邊前面
+    order = {id(e): (e["source"], 0 if e.get("data") else 1, i) for i, e in enumerate(edges)}
+    edges.sort(key=lambda e: order[id(e)])
+    for i, e in enumerate(edges):
+        e["id"] = f"e{i:03d}-{e['source']}-{e['target']}"
+    nodes[0]["data"]["start"] = True
+    nodes[-1]["data"]["chapterEnd"] = True
+    for i, nd in enumerate(nodes):
+        nd["position"] = {"x": (i % 10) * 320, "y": (i // 10) * 220}
+
+    characters = [{"id": "character-me", "name": "我", "role": "旁白"}]
+    characters += [{"id": f"character-{CHAR_IDS[k]}", "name": v, "role": v} for k, v in NAMES.items()]
+    variables = [{"id": v, "name": v, "type": "number", "defaultValue": 0} for v in VARS]
+    board = {"id": "board-main", "kind": "story", "mode": "story", "name": TITLE, "nodes": nodes, "edges": edges}
+    cover = A.get("cg/title", "")
+    settings = {"titleScreenEnabled": True, "titleCoverImage": cover, "projectThumbnail": cover,
+                "titleScreen": {"bgm": A.get("bgm/bgm_home", ""), "bgmVolume": 0.45, "layers": [
+                    {"id": "name", "kind": "text", "role": "title", "text": TITLE, "x": 50, "y": 20, "size": 7, "width": 80},
+                    {"id": "action-start", "kind": "button", "action": "start", "text": "開始", "icon": True, "x": 50, "y": 80, "size": 1.25, "width": 19},
+                    {"id": "action-continue", "kind": "button", "action": "continue", "text": "繼續", "icon": True, "x": 50, "y": 89, "size": 1.25, "width": 19}]},
+                "stageFit": "auto", "keepActorsInFrame": False, "phoneOrientation": "landscape",
+                "resolution": {"width": 1920, "height": 1080}, "cgGalleryEnabled": False, "returnToTitleOnEnd": True}
+    return {"id": "project-box-cat-local", "name": TITLE, "description": DESC, "schemaVersion": 1,
+            "locale": "zh-Hant", "languages": [{"code": "zh-Hant", "label": "繁體中文", "voiceMode": "shared"}],
+            "activeBoardId": "board-main", "startBoardId": "board-main", "boardOrder": ["board-main"],
+            "variables": variables, "characters": characters, "media": [], "settings": settings, "boards": [board]}
+
+
+def needed(scenes):
+    keys = set()
+    for sc in scenes:
+        for it in sc["items"]:
+            if it[0] in ("cg", "bgm", "sfx"): keys.add(f"{it[0]}/{it[1]}")
+    return sorted(keys)
+
+
+def main():
+    remote = "--remote" in sys.argv
+    scenes = parse(ROOT / "script/script.md")
+    ap = V / "assets.json"
+    A = json.loads(ap.read_text()) if ap.exists() else {}
+    for k in needed(scenes):
+        A.setdefault(k, "")
+    ap.write_text(json.dumps(dict(sorted(A.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if remote:
+        M = json.loads((V / "media.json").read_text())
+        missing = [k for k, v in A.items() if v and not v.startswith("https://") and v not in M]
+        if missing: raise SystemExit(f"還沒上傳：{missing[:5]}")
+        A = {k: (M.get(v, v)) for k, v in A.items()}
+    P = compile_project(scenes, A)
+    out = V / ("project_remote.json" if remote else "project.json")
+    out.write_text(json.dumps(P, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    b = P["boards"][0]
+    print(f"{out.name}：卡 {len(b['nodes'])}　線 {len(b['edges'])}　缺素材 {sum(1 for v in A.values() if not v)}")
+
+
+if __name__ == "__main__":
+    main()
