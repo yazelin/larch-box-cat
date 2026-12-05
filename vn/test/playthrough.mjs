@@ -10,7 +10,7 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 await page.goto(URL0); await page.waitForTimeout(6000);
-const pf = () => page.frames().find(f => f.url().includes('/play/'));
+const pf = () => page.frames().find(f => f.url().includes('/play/')) || page.mainFrame();
 const clickText = (re) => pf().evaluate((src) => {
   const r = new RegExp(src);
   const b = [...document.querySelectorAll('button')].find(x => r.test(x.textContent.replace(/\s/g, '')) && !x.disabled);
