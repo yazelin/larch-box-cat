@@ -22,6 +22,22 @@
 | 捐物資的規定（臺北市為例） | 〈臺北市動物保護處受理捐贈物處理原則〉：捐贈物以新品未拆封之飼料、罐頭或動物用品為原則，食糧需有兩個月保存期限以上；捐贈人填「受理捐贈物表」並附身分證明。 | https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429 | 2026-12-06 |
 | 指定用途捐款（臺北市為例） | 〈臺北市動物保護處指定用途捐款收支管理運用要點〉：接受指定用途捐款（收容設施改善、收容動物照顧與認養、受傷受虐動物醫療等），不得任意變更用途，定期公告捐款者名單、金額與運用成果。 | https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL092792 | 2026-12-06 |
 
+## 音效出處（2026-12-06 從 Freesound 下載，只收授權欄寫 CC0 的錄音）
+
+貓叫、呼嚕、收容所的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯與響度處理見 tools/sfx_make.py。打雷、腳步、敲門、心跳用 Larch 內建音效。
+
+| 用在哪裡 | 聲音 | 作者 | 授權 | 網址 |
+|---|---|---|---|---|
+| 空屋夜裡，聽到腳步聲輕叫一聲（B 空屋） | 〈Mavis_cat-meow-soft_01〉，剪 1.2 秒 | TBMcQueen | CC0 1.0 公眾領域 | https://freesound.org/people/TBMcQueen/sounds/825631/ |
+| 煤炭陪坐時的低喉音（B 空屋） | 〈cat mrrr.flac〉，剪開頭 2.6 秒 | arseniiv | CC0 1.0 公眾領域 | https://freesound.org/people/arseniiv/sounds/241857/ |
+| 收容所的聲音：遠處的狗叫（C 收容所） | 〈R01-51-Multiple Dogs Barking Inside.wav〉，低通、壓小聲，混音 | craigsmith | CC0 1.0 公眾領域 | https://freesound.org/people/craigsmith/sounds/479628/ |
+| 收容所的聲音：沖地板的水聲（C 收容所） | 〈Waterhose-Water on pavement.wav〉，壓小聲，混音 | Stefanimator | CC0 1.0 公眾領域 | https://freesound.org/people/Stefanimator/sounds/242754/ |
+| 收容所的聲音：鐵門關上（C 收容所） | 〈Closing large metal door-003〉，混在第 3 秒 | AudioPapkin | CC0 1.0 公眾領域 | https://freesound.org/people/AudioPapkin/sounds/814881/ |
+| 第三次聞一下，好久沒有的呼嚕（C 收容所） | 〈MISC_Int_Cat_Purring_002.wav〉，剪 6 秒 | conleec | CC0 1.0 公眾領域 | https://freesound.org/people/conleec/sounds/149487/ |
+| 煤炭不見了，一直叫到沒有聲音（C 收容所） | 〈Tom cat meow.wav〉，取五聲，逐聲調小、逐聲收掉高頻，做出越叫越啞 | tosha73 | CC0 1.0 公眾領域 | https://freesound.org/people/tosha73/sounds/506723/ |
+| 被叫「豆花」時回應一聲（E 新家） | 〈female cat short meoow〉，整段 0.7 秒 | Lupsi | CC0 1.0 公眾領域 | https://freesound.org/people/Lupsi/sounds/448018/ |
+| 新家半夜，睡在腳邊的輕呼嚕（E 新家） | 〈MISC_Int_Cat_Purring_002.wav〉，剪另一段 6 秒，調小聲 | conleec | CC0 1.0 公眾領域 | https://freesound.org/people/conleec/sounds/149487/ |
+
 ## 劇本因此做的調整
 - 劇中「被留下時屋裡有人來餵」：土城案是房東、Lucky 案是鄰居；劇中用樓下阿嬤，屬改編。
 - 收容所紙箱：劇中她在收容所一直躲同一個紙箱，最後志工把這個紙箱放進新主人帶來的硬式外出籠一起帶走。不掛名新屋（來源是 2012 年部落格，現況未確認）。
