@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 V = ROOT / "vn"
 TITLE = "帶我一起走"
 DESC = "一隻被搬家留下的橘貓，從一個紙箱，搬到另一個紙箱。改編自幾則真實的新聞。"
-NAMES = {"主人": "主人", "主人二": "另一個主人", "阿嬤": "阿嬤", "志工": "早上來的人", "新主人": "蹲很久的人"}
-CHAR_IDS = {"主人": "owner", "主人二": "owner2", "阿嬤": "grandma", "志工": "volunteer", "新主人": "adopter"}
-PROMPTS = {"box": "門邊的箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。"}
+NAMES = {"小芽": "小芽", "媽媽": "小芽的媽媽", "爸爸": "小芽的爸爸", "阿嬤": "阿嬤", "志工": "早上來的人", "來看貓的人": "來看貓的人", "新主人": "蹲很久的人"}
+CHAR_IDS = {"小芽": "xiaoya", "媽媽": "mom", "爸爸": "dad", "阿嬤": "grandma", "志工": "volunteer", "來看貓的人": "visitor", "新主人": "adopter"}
+PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。"}
 VARS = ("trust", "shy")
 
 SCENE = re.compile(r"^## ([A-Z][0-9A-Za-z]*)\s+(.+)$")
