@@ -8,3 +8,8 @@ audio/raw/
 *.bak
 vn/local/
 art/test/*.png
+art/cand/
+audio/sfx_raw/
+audio/sfx_ctrl/
+audio/sfx_cand/
+__pycache__/
