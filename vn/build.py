@@ -2,6 +2,7 @@
 """把 script/script.md 編成 Larch 專案 JSON。用法：python3 vn/build.py [--remote]
 讀 vn/assets.json（鍵 cg/<id>、bgm/<key>、sfx/<key>；值為本機相對路徑或 https 網址）。
 本機版輸出 vn/project.json；--remote 時讀 vn/media.json 把本機路徑換成雲端網址，輸出 vn/project_remote.json。
+--remote --cdn 再用 vn/cdn.json 把 CG、配樂、音效換成 jsDelivr 網址（介面零件的網址在別處組，仍走 Larch 媒體庫）。
 相同輸入產生相同輸出（沒有時間戳、沒有亂數）。格式見 docs/script-format.md。"""
 import json, re, sys
 from pathlib import Path
@@ -256,6 +257,15 @@ def main():
         missing = [k for k, v in A.items() if v.startswith("local/") and v not in M]
         if missing: raise SystemExit(f"還沒上傳：{missing[:5]}")
         A = {k: (M.get(v, v)) for k, v in A.items()}
+    if "--cdn" in sys.argv:  # 素材改走 jsDelivr（vn/cdn.json 由 tools/cdn.py 產生，--publish 過才可推，見 docs/cdn.md）
+        C = json.loads((V / "cdn.json").read_text())
+        if C.get("dryRun"): print("注意：vn/cdn.json 還是乾跑結果，tag 尚未推上去，這份 JSON 只能檢查、不能推")
+        REPO_DIR = {"local/cg/": "art/web/", "local/audio/": "audio/out/", "local/ui/": "art/ui/web/"}
+        def cdn(local):
+            for a, b in REPO_DIR.items():
+                if local.startswith(a): return C["assets"].get(b + local[len(a):])
+        A0 = json.loads(ap.read_text())
+        A = {k: (cdn(A0[k]) or v) for k, v in A.items()}
     P = compile_project(scenes, A)
     out = V / ("project_remote.json" if remote else "project.json")
     out.write_text(json.dumps(P, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
