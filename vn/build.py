@@ -160,10 +160,28 @@ def compile_project(scenes, A):
                     {"id": "action-continue", "kind": "button", "action": "continue", "text": "繼續", "icon": True, "x": 50, "y": 89, "size": 1.25, "width": 19}]},
                 "stageFit": "auto", "keepActorsInFrame": False, "phoneOrientation": "landscape",
                 "resolution": {"width": 1920, "height": 1080}, "cgGalleryEnabled": False, "returnToTitleOnEnd": True}
+    # 介面（亞澤 12-06 看過 review/ui/ 三張草圖說方向對）：vn/ui/ 的標題、對話框 HTML 與選項、選單 CSS。
+    # 對話框透明滿版、字型用內建芫荽；平台工具列整排關掉，改用對話框裡自己的蠟筆圖示按鈕。
+    settings["dialogueUi"] = {"preset": "custom", "fontFamily": "iansui", "fontSize": 22, "textColor": "#3b2a1e", "speakerColor": "#3b2a1e",
+                              "accentColor": "#e07a1f", "panelColor": "#fbf7ef", "panelOpacity": 0, "panelWidth": 100, "panelPadding": 0,
+                              "panelOffset": 0, "borderColor": "#fbf7ef", "borderRadius": 0, "backdropBlur": 0, "presentation": "plain", "textOverflow": "grow"}
+    settings["playerQuickActions"] = {k: False for k in ("save", "load", "back", "history", "auto", "skip", "hide", "fullscreen", "screenshot", "title", "settings")}
+    settings["showEmotionLabel"] = False
+    settings["customInterfaces"] = {k: {"enabled": True, "html": ui_part(f, A)} for k, f in
+                                    (("title", "title.html"), ("dialogue", "dialogue.html"), ("choices", "choices.css"), ("menu", "menu.css"))}
     return {"id": "project-box-cat-local", "name": TITLE, "description": DESC, "schemaVersion": 1,
             "locale": "zh-Hant", "languages": [{"code": "zh-Hant", "label": "繁體中文", "voiceMode": "shared"}],
             "activeBoardId": "board-main", "startBoardId": "board-main", "boardOrder": ["board-main"],
             "variables": variables, "characters": characters, "media": [], "settings": settings, "boards": [board]}
+
+
+def ui_part(name, A):
+    """vn/ui/ 的介面檔，{{ui:名字}} 換成 assets.json 的 ui/名字：本機路徑加 /files/（larch-preview 從 vn/ 供檔），雲端是媒體庫網址。"""
+    def url(m):
+        v = A.get("ui/" + m.group(1))
+        if not v: raise SystemExit(f"vn/ui/{name} 用到 ui/{m.group(1)}，assets.json 沒有")
+        return "/files/" + v if v.startswith("local/") else v
+    return re.sub(r"\{\{ui:([a-z0-9_]+)\}\}", url, (V / "ui" / name).read_text(encoding="utf-8"))
 
 
 def needed(scenes):
