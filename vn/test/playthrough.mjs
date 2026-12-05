@@ -27,7 +27,7 @@ const log = []; let last = '', same = 0, ended = false, choices = 0, lastBg = ''
 for (let step = 0; step < 3000; step++) {
   const s = await state();
   if (s.bg && s.bg !== lastBg) { log.push(`[背景 ${s.bg}]`); lastBg = s.bg; }
-  if (s.btns.some(b => /^開始(遊戲)?$/.test(b)) && log.length > 30) { ended = true; break; }
+  if (s.btns.some(b => /^(開始(遊戲)?|再看一次)$/.test(b)) && log.length > 30) { ended = true; break; }
   const pick = (w) => s.btns.find(b => b.endsWith(w)) ? w : null;
   const want = pick('爬進紙箱') || (mode === 'sniff' ? pick('聞一下') : pick('縮回去'));
   if (want) {

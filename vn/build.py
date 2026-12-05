@@ -184,7 +184,7 @@ def main():
     ap.write_text(json.dumps(dict(sorted(A.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if remote:
         M = json.loads((V / "media.json").read_text())
-        missing = [k for k, v in A.items() if v and not v.startswith("https://") and v not in M]
+        missing = [k for k, v in A.items() if v.startswith("local/") and v not in M]
         if missing: raise SystemExit(f"還沒上傳：{missing[:5]}")
         A = {k: (M.get(v, v)) for k, v in A.items()}
     P = compile_project(scenes, A)
