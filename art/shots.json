@@ -126,7 +126,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "In front of a shelter cage, a person crouches down low: we see their bent knees in blue jeans, sneakers, the hem of a yellow sweater, and two hands in yellow sleeves resting on the knees, not reaching. Inside the cage, the orange tabby cat peeks out of her cardboard box at the person. Colors begin to turn warmer: soft yellow light mixing into the blue. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+   "prompt": "Seen from inside a shelter cage, through its vertical metal bars that cover the whole picture from top to bottom: outside the bars, a person crouches down low; we see their bent knees in blue jeans, sneakers, and two hands in bright sunflower yellow sleeves resting on the knees, not reaching. In the near foreground, inside the cage, the orange tabby cat peeks out of her cardboard box at the person, only her head showing. A blue striped blanket on the cage floor. Cool blue shelter colors with soft yellow light around the person. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater); this person is the new owner."
   },
   {
    "id": "d_boxgive",
@@ -254,7 +254,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "View from the bedroom floor through an open door into a bigger living room: a sofa, a standing lamp, a green potted plant, a striped rug, and opened moving boxes with books being put onto a shelf by hands in yellow sleeves. The orange tabby cat stands in the doorway, seen from behind, looking out into the big room. Warm bright colors. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+   "prompt": "View from the bedroom floor through an open door into a bigger living room: a sofa, a standing lamp, a green potted plant, a striped rug, and opened moving boxes; next to a bookshelf, a person kneels on the floor putting books from a box onto the lowest shelf; we see only the kneeling legs in blue jeans and the hands in yellow sleeves, the person's upper body stays outside the top of the picture. The orange tabby cat stands in the doorway, seen from behind, looking out into the big room. Warm bright colors. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
   },
   {
    "id": "e_lap",
