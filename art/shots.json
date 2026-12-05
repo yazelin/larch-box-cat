@@ -9,6 +9,20 @@
    "prompt": "Character sheet drawing on plain white paper: the small orange tabby cat with brown stripes, cream muzzle and chest, big round head, pink nose, drawn three times side by side: sitting facing us, walking in side view, curled up asleep. Nothing else on the page. (Ignore the second-reference instruction for this picture; the first reference is the style.)"
   },
   {
+   "id": "xiaoya_ref",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png"
+   ],
+   "prompt": "Character sheet on plain white paper: a seven-year-old girl drawn by a child, simple round face with two dot eyes, rosy cheeks and a small smile, short black hair with two little pigtails tied with red hair ties, a pink T-shirt with a white star on the chest, green shorts, white socks, red sneakers. Drawn three times side by side: standing facing us, sitting on the floor hugging her knees, and side view. Nothing else on the page. (Ignore the instructions about people being only legs and hands, and about the second reference: this is a character sheet; the first reference is the style.)"
+  },
+  {
+   "id": "meitan_ref",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png"
+   ],
+   "prompt": "Character sheet on plain white paper: an old big black cat drawn by a child: solid black fur, a little grey around the muzzle, round yellow-green eyes, a white patch on the chest shaped like a small star, a slightly bent tip on the left ear, chubby body. Drawn three times side by side: sitting facing us, walking in side view, curled up asleep. Nothing else on the page. (Ignore the second-reference instruction; the first reference is the style.)"
+  },
+  {
    "id": "title",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
@@ -20,9 +34,10 @@
    "id": "a_boxes",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "A small apartment living room full of brown cardboard moving boxes of different sizes, some taped shut, some open. A sofa half hidden by boxes. A window with yellow sunlight. Near the front door, one open empty box. The orange tabby cat sits on the floor looking at that open box. In a corner, on a soft white cushion, a fluffy long-haired white cat lies sleeping. Only the two cats are in the room. Seen low, from near the floor."
+   "prompt": "A small apartment living room full of brown cardboard moving boxes of different sizes, some taped shut, some open. A sofa half hidden by boxes. A window with yellow sunlight. Near the front door, one small open empty box. The orange tabby cat sits on the floor looking at that small open box. The old black cat Meitan sits on top of a taped box. In a corner, on a soft white cushion, a fluffy long-haired white cat lies sleeping. Only the three cats are in the room, no people. Seen low, from near the floor. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   },
   {
    "id": "a_climb",
@@ -44,41 +59,47 @@
    "id": "a_carrier",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "View from the floor: a pair of legs in jeans walking toward the open front door; a hand in a red sweater sleeve carries a red pet carrier by its handle; through the carrier's grille a fluffy white long-haired cat is visible. Moving boxes stacked by the door. In the near corner of the picture, small, the orange tabby cat sits on the floor watching them go. The person's sleeves are red (the old owner's red sweater)."
+   "prompt": "View from the floor: legs in jeans walking toward the open front door; a hand in a red sweater sleeve carries a red pet carrier by its handle; through the carrier's grille a fluffy white long-haired cat is visible. The girl Xiaoya is being led by the hand, by an adult in a red sweater, toward the door, but she is turning back, reaching one arm back toward the cats, crying. Moving boxes by the door. In the near corner of the picture, the orange tabby cat and the old black cat Meitan sit side by side watching them go. The adult's sleeves are red (the mother's red sweater). The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child. The fourth reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that. Every adult sleeve in this picture is red."
   },
   {
    "id": "a_door",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "A closed front door seen from floor level. The room is now mostly empty, only three empty open cardboard boxes left on the floor. The orange tabby cat sits small in front of the closed door, seen from behind, looking up at the door. Pale, quiet colors, lots of empty white paper."
+   "prompt": "A closed front door seen from floor level. The room is now mostly empty, only three empty open cardboard boxes left on the floor. The orange tabby cat and the old black cat Meitan sit side by side in front of the closed door, seen from behind, looking up at the door. Pale, quiet colors, lots of empty white paper. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   },
   {
    "id": "b_empty",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "An empty apartment room with bare floor and bare walls. A long patch of sunlight from the window lies across the floor. The orange tabby cat sleeps curled up inside a small empty cardboard box in the middle of the floor. An empty water bowl next to the box. Quiet pale colors."
+   "prompt": "An empty apartment room with bare floor and bare walls. A long patch of sunlight from the window lies across the floor. The orange tabby cat sleeps curled up on an old striped towel inside a small empty cardboard box; next to it, the old black cat Meitan sleeps in a bigger empty box. An empty water bowl next to the boxes. Quiet pale colors. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that. The apartment is empty of people: only the two cats, the boxes and the bowl."
   },
   {
    "id": "b_gap",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "Very low view inside a dim apartment, looking at the bottom of the closed front door: a thin bright strip of light shines through the narrow gap under the door. Two old wrinkled fingertips poke in through the gap and push a small pile of brown dry cat food pellets inside; the rest of the hand stays outside the door. The orange tabby cat crouches close to the gap, eating. Dark room, warm light only from the gap. No sleeves are visible; only fingertips."
+   "prompt": "Very low view inside a dim apartment, looking at the bottom of the closed front door: a thin bright strip of light shines through the narrow gap under the door. Two old wrinkled fingertips poke in through the gap and push a small pile of brown dry cat food pellets inside; no sleeves are visible, only fingertips. The orange tabby cat crouches close to the gap, eating. Behind her, the thin old black cat Meitan sits still, waiting and watching her eat. Dark room, warm light only from the gap. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   },
   {
    "id": "b_rescue",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "The front door is open wide, bright light from the hallway. Two pairs of legs in grey uniform trousers and work boots stand in the doorway; one hand holds a pet transport cage with metal bars. On the floor, the orange tabby cat tries to hide inside a too-small cardboard box, her striped back and tail sticking out. A few empty boxes around. The rescue officers wear grey uniforms."
+   "prompt": "The front door is open wide, bright light from the hallway. Two pairs of legs in grey uniform trousers and work boots stand in the doorway; one hand in a grey sleeve holds a pet transport cage in which the old black cat Meitan lies tired. On the floor, the orange tabby cat tries to hide inside a too-small cardboard box, her striped back and tail sticking out. A few empty boxes around. The rescue officers wear grey uniforms. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   },
   {
    "id": "c_noise",
@@ -188,9 +209,10 @@
    "id": "b_night",
    "refs": [
     "art/test/t1b_old_home_childlike.png",
-    "art/cg/cat_ref.png"
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
    ],
-   "prompt": "Night in the empty apartment: dark blue crayon shadows fill the bare room, no lamps on. The orange tabby cat sits small in front of the closed front door, seen from the side, ears up, listening. A thin line of hallway light under the door. Three empty cardboard boxes in the dark behind her. Lonely and quiet."
+   "prompt": "Night in the empty apartment: dark blue crayon shadows fill the bare room, no lamps on. The orange tabby cat sits small in front of the closed front door, seen from the side, ears up, listening; the old black cat Meitan sits pressed against her side. A thin line of hallway light under the door. Empty cardboard boxes in the dark behind them. Lonely and quiet. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   },
   {
    "id": "b_return",
@@ -263,6 +285,158 @@
     "art/cg/cat_ref.png"
    ],
    "prompt": "Night in the living room: a sofa under a warm standing lamp; a person sits on the sofa, we see legs in blue jeans and a hand in a yellow sleeve resting gently; the orange tabby cat lies curled up asleep on the sofa right next to the person's leg. Through the open bedroom door in the background, the cardboard box with red scribbles and a small red heart still sits by the bed. A dark blue window with a yellow moon. Peaceful. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner."
+  },
+  {
+   "id": "a_draw",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "A cozy apartment living room floor in the afternoon. The girl Xiaoya lies on her tummy on the floor drawing the orange tabby cat with an orange crayon on white paper; many of her drawings of the orange cat are taped on the fridge behind her and piled on the floor. The orange tabby cat sleeps curled up on top of the pile of drawings. The old black cat Meitan sits nearby watching. Crayons scattered. Warm sunny colors. The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child. The fourth reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
+  },
+  {
+   "id": "a_meitan",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "Close view on a rug: the old black cat Meitan lies down and the small orange tabby cat sleeps curled against his belly, her head on his paw. Soft warm lamp light, peaceful. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
+  },
+  {
+   "id": "a_thunder",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "Night. Under a wooden dining table, the girl Xiaoya sits hugging the orange tabby cat tightly inside a blue blanket wrapped around both of them; the cat's fur is puffed up with fear. A window behind shows a dark blue sky with a jagged yellow lightning bolt. The old black cat Meitan sits just outside the blanket next to them. Dark blue room, warm yellow glow inside the blanket. The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child. The fourth reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
+  },
+  {
+   "id": "a_talk",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png"
+   ],
+   "prompt": "Evening. Seen from the floor: under a dining table, the legs of two adults sitting on chairs (one in red trousers-and-red-sleeve sweater, one in brown trousers), their hands on the table edge. In front, on the floor, the girl Xiaoya sits crying, big crayon tears on her cheeks, hugging the orange tabby cat in her lap. Dim yellow lamp light, sad quiet blue shadows. The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child."
+  },
+  {
+   "id": "a_hug",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png"
+   ],
+   "prompt": "Among moving boxes: the girl Xiaoya kneels on the floor hugging the orange tabby cat tightly to her chest, her face pressed into the cat's back, eyes closed, a small crayon tear. An open small cardboard box beside them. Warm afternoon light. The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child. Only Xiaoya and the cat are in the picture; no adults, no other hands or arms."
+  },
+  {
+   "id": "a_note",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/xiaoya_ref.png"
+   ],
+   "prompt": "Night, a dark room lit by a small night light. The girl Xiaoya in pajamas kneels by a small open cardboard box, tucking a small folded piece of paper under an old striped towel laid inside the box. The orange tabby cat sits in the box watching her, sniffing the paper. Crayons and a sheet of paper on the floor beside her. Dark blue night, warm small light. The third reference image is the girl Xiaoya: a seven-year-old girl with brown pigtails tied with red hair ties, simple round face with dot eyes and rosy cheeks, pink T-shirt with a white star, green shorts, red sneakers; draw her exactly like that, she is the only child."
+  },
+  {
+   "id": "note_closeup",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png"
+   ],
+   "prompt": "A crumpled piece of white paper, unfolded flat, filling the picture, with fold creases. Written on it with fat crayon by a seven-year-old child, big uneven wobbly handwriting in Traditional Chinese with some Zhuyin phonetic symbols, exactly these five lines from top to bottom:\n小咪ㄆㄚˋ打雷\n打雷的時候 要ㄅㄠˋ她\n她喜歡ㄓˇ箱\n對不ㄑㄧˇ\n小芽\nAt the top of the paper, a simple child's crayon drawing of a little girl with two pigtails and a pink shirt hugging an orange tabby cat; in the bottom corner, a small orange tabby cat inside a box and a red heart. Only these two drawings and the writing are on the paper. Some letters are crossed out and rewritten. (This picture is the exception: it must contain exactly that handwritten text and nothing else written.)"
+  },
+  {
+   "id": "b_granny_box",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "An apartment stairway landing: an old woman's legs in a flowered skirt and flowered plastic slippers; her wrinkled hands in pale green cardigan sleeves hold out a small cardboard box with an old striped towel inside, handing it to a hand in a grey uniform sleeve. Next to them, the orange tabby cat looks out from a pet transport cage held by the grey-uniformed person. Warm stairway light."
+  },
+  {
+   "id": "c_neighbors",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "Night in a shelter: two small cages side by side, separated by a wire mesh wall. In the left cage the orange tabby cat, in the right cage the old black cat Meitan; both lie pressed against the mesh from each side, backs touching through the wire, eyes closed. A cardboard box with a striped towel behind the orange cat. Dark blue night, a little moonlight from a high window. The third reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that. No people in the picture, only the two cats in their cages."
+  },
+  {
+   "id": "c_notecage",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "A shelter cage door seen from outside: a volunteer's hands in purple sleeves tape an unfolded piece of white paper with a child's crayon writing and a small crayon drawing of an orange cat onto the cage door with yellow tape. Behind the bars, the orange tabby cat peeks out of her cardboard box. Cool blue colors, warm light on the paper. The writing on the paper is small and not readable. The volunteer's sleeves are purple."
+  },
+  {
+   "id": "c_emptycage",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Morning in a shelter: an empty cage with its door open, a flat folded blanket left inside it, nobody in it. A volunteer's hands in purple sleeves hold a small blanket to her chest in front of the empty cage. In the neighbouring cage at the edge of the picture, the orange tabby cat sits pressed against the wire mesh, looking at the empty cage with sad droopy eyes, ears turned down, mouth closed. Pale grey-blue cold colors, quiet. The volunteer's sleeves are purple."
+  },
+  {
+   "id": "c_feed",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Close view: a volunteer sits on the floor outside an open shelter cage; her hand in a purple sleeve reaches in with a little bit of wet food on one fingertip, held still in front of a cardboard box. The orange tabby cat, thin and sad, peeks her nose out of the box toward the fingertip. Cool blue colors, warm light on the fingertip and the cat's face. The volunteer's sleeves are purple."
+  },
+  {
+   "id": "d_read",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "A shelter cage door seen close: an unfolded piece of white paper with a child's crayon writing and a small crayon drawing of an orange cat is taped on the cage door. A hand in a bright sunflower yellow sleeve gently touches the paper with two fingers. Behind the bars, the orange tabby cat's eyes peek from her cardboard box. Cool blue with warm yellow light. The writing on the paper is small and not readable. The person's sleeve is bright sunflower yellow; this person is the new owner."
+  },
+  {
+   "id": "e_night",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Night in the new small bedroom: dark blue room, a window with a jagged yellow lightning bolt in a dark sky. Next to the bed, the cardboard box with red scribbles and a small red heart on its side; only the orange tabby cat's frightened ears and wide eyes show over the edge. Scary but simple."
+  },
+  {
+   "id": "e_thunder",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Night in the new bedroom: a person sits on the bed hugging the whole cardboard box (with red scribbles and a small red heart on its side) in her arms, with a soft blanket wrapped around the box; the orange tabby cat is inside the box, her head resting on the box edge against the person's arm. We see the person's arms in bright sunflower yellow sleeves, lap in blue jeans, the head stays outside the top of the picture. The window shows lightning far away. Dark blue room, warm yellow glow around the box and arms. Every sleeve in this picture is bright sunflower yellow; this person is the new owner."
+  },
+  {
+   "id": "e_desk",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Morning at a small desk in the new home: two hands in bright sunflower yellow sleeves smooth out an unfolded crumpled piece of white paper with a child's crayon writing on the desk; one hand holds a blue pen. The orange tabby cat sits on the chair beside the desk, watching. Warm morning light. The writing on the paper is small and not readable. Every sleeve in this picture is bright sunflower yellow. The person's trousers are blue jeans."
+  },
+  {
+   "id": "e_reply",
+   "refs": [
+    "art/cg/note_closeup.png",
+    "art/test/t1b_old_home_childlike.png"
+   ],
+   "prompt": "The same crumpled child's crayon note as in the first reference image, filling the picture, with exactly the same crayon writing and drawing. Below the crayon writing, at the bottom of the paper, one new line has been added in a grown-up's casual handwriting with a blue ballpoint pen, written clearly and large enough to read easily, in Traditional Chinese, exactly:\n收到了。我會好好照顧她。\n(This picture is the exception: it must contain the handwritten text; keep the child's crayon text from the reference unchanged.)"
+  },
+  {
+   "id": "end_meitan",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "A child's crayon drawing on a big white page: the old black cat Meitan sleeps peacefully curled up on a soft round cushion in a patch of warm sunlight, a few small crayon flowers and stars around him. Lots of white paper, gentle and calm. The second reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
   }
  ]
 }
