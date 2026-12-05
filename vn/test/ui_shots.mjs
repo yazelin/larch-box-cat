@@ -14,6 +14,7 @@ const url = (card) => kind === 'local' ? `${base}?card=${card}` : `${base}${base
   await page.goto(base); await page.waitForTimeout(8000); await page.screenshot({ path: `${out}/title.png` }); await page.close();
 }
 for (const [name, card] of [['dialogue', 'A3-008'], ['choice', 'C2c-001']]) {
+  if (kind === 'local') await fetch(new URL('/api/lp/card', base), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ card }) });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto(url(card)); await page.waitForTimeout(7000);
   await click(page, '^開始'); await page.waitForTimeout(5000);
