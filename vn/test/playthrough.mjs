@@ -31,11 +31,18 @@ const state = async () => {
   });
   return { line: parts.map(p => p.line).find(Boolean) || '', btns: parts.flatMap(p => p.btns), bg: parts.map(p => p.bg).find(Boolean) || '' };
 };
-const log = []; let last = '', same = 0, ended = false, choices = 0, lastBg = '';
+const log = []; let endDone = false; let last = '', same = 0, ended = false, choices = 0, lastBg = '';
 for (let step = 0; step < 3000; step++) {
   const s = await state();
   if (s.bg && s.bg !== lastBg) { log.push(`[背景 ${s.bg}]`); lastBg = s.bg; }
   if (s.btns.some(b => /^(開始(遊戲)?|再看一次)$/.test(b)) && log.length > 30) { ended = true; break; }
+  if (endDone && s.btns.some(b => /套用結果並繼續/.test(b))) { await clickText(/套用結果並繼續/); log.push('[按 套用結果並繼續（本機預覽器）]'); await page.waitForTimeout(3000); continue; }
+  if (!endDone && s.btns.includes('結束')) { endDone = true;  // 片尾 miniGame 卡（內嵌公開站片尾頁）：截圖、按結束送 larch:complete
+    await page.waitForTimeout(7000); if (shots) await page.screenshot({ path: `${shots}/${mode}-endsite.png` });
+    const fb = (await inFrames(() => { const e = document.getElementById('fb'); return e ? e.classList.contains('on') : null; })).find(x => x !== null);
+    log.push(`[片尾內嵌頁 ${fb ? '退路（網站沒載入）' : '已載入'}]`);
+    await clickText(/^結束$/); log.push('[按 結束]'); await page.waitForTimeout(3000); continue;
+  }
   const pick = (w) => s.btns.find(b => b.endsWith(w)) ? w : null;
   const want = pick('爬進紙箱') || pick('躲進箱子') || (mode === 'sniff' ? pick('聞一下') : pick('縮回去'));
   if (want) {
@@ -44,7 +51,8 @@ for (let step = 0; step < 3000; step++) {
   }
   if (s.line !== last) { if (s.line) log.push(s.line); last = s.line; same = 0; } else if (++same > 25) break;
   const adv = (await inFrames(() => { const b = document.querySelector('[data-larch-action="advance"]'); if (b && b.getClientRects().length) { b.click(); return true; } return false; })).some(Boolean);
-  if (!adv) await pf().evaluate(() => document.querySelector('.vn2-box')?.click()).catch(() => {});
+  if (!adv && !s.line) { await page.mouse.click(640, 360); log.push('[只看圖的頁：點畫面]'); await page.waitForTimeout(800); }  // 有字的 CG 先給一頁沒有對話框的看圖頁
+  else if (!adv) await pf().evaluate(() => document.querySelector('.vn2-box')?.click()).catch(() => {});
   await page.waitForTimeout(250);
 }
 const lines = log.filter(l => !l.startsWith('['));
