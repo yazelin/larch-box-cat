@@ -14,6 +14,34 @@ NAMES = {"小芽": "小芽", "媽媽": "小芽的媽媽", "爸爸": "小芽的�
 CHAR_IDS = {"小芽": "xiaoya", "媽媽": "mom", "爸爸": "dad", "阿嬤": "grandma", "志工": "volunteer", "來看貓的人": "visitor", "新主人": "adopter"}
 PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。"}
 VARS = ("trust", "shy")
+SITE_REMOTE = "https://yazelin.github.io/larch-box-cat/"   # 公開站正式網址（GitHub Pages），上線前 iframe 讀不到，殼會顯示退路
+SITE_LOCAL = "http://127.0.0.1:5190/"                      # 本機驗證：site/dist 用 python3 -m http.server 5190 起站
+SITE = SITE_LOCAL
+
+
+def site_shell(page):
+    """片尾 miniGame 卡的殼：全螢幕 iframe 嵌公開站的片尾頁；底部固定「結束」鈕送 larch:complete。
+    6 秒內沒收到內嵌頁的 boxcat:ready（網站還沒上線、被擋、斷網），就在卡片上顯示一句話和連結當退路。"""
+    url = SITE + page + ".html"
+    return ('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<style>html,body{margin:0;height:100%;background:#fbf7ef;font-family:"Iansui","芫荽","Noto Sans TC",system-ui,sans-serif;color:#3b2a1e}'
+            'iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}'
+            '.bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;'
+            'background:linear-gradient(transparent,rgba(251,247,239,.96) 40%)}'
+            '.bar button{font:inherit;font-size:20px;font-weight:700;padding:8px 34px;border:3px solid #e07a1f;border-radius:24px 30px 22px 28px;'
+            'background:#f9f9f9;color:#3b2a1e;cursor:pointer;box-shadow:2px 3px 0 rgba(138,90,43,.28)}'
+            '.bar button:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}'
+            '.fb{position:fixed;inset:0 0 64px;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:20px;line-height:1.9}'
+            '.fb.on{display:flex}.fb a{color:#8a5a2b}</style>'
+            f'<iframe src="{url}" title="片尾：真實數字、怎麼幫忙、來源"></iframe>'
+            f'<div class="fb" id="fb"><p>獻給土城那隻，沒能等到新家的貓。<br>認養、捐物資和這個故事的來源，都整理在作品網站：<br>'
+            f'<a href="{SITE}" target="_blank" rel="noopener">{SITE}</a></p></div>'
+            '<div class="bar"><button type="button" id="end">結束</button></div>'
+            "<script>var done=false,ok=false;"
+            "addEventListener('message',function(e){if(e.data&&e.data.type==='boxcat:ready'){ok=true;document.getElementById('fb').classList.remove('on');}});"
+            "setTimeout(function(){if(!ok){document.querySelector('iframe').style.visibility='hidden';document.getElementById('fb').classList.add('on');}},6000);"
+            "document.getElementById('end').addEventListener('click',function(){if(done)return;done=true;parent.postMessage({type:'larch:complete'},'*');});"
+            "parent.postMessage({type:'larch:ready'},'*');</script></html>")
 
 SCENE = re.compile(r"^## ([A-Z][0-9A-Za-z]*)\s+(.+)$")
 TAG = re.compile(r"^\[(\w+):(.*)\]$")
@@ -44,6 +72,10 @@ def parse(path):
             elif k == "set":
                 var, _, num = v.partition("+")
                 items.append(("set", var.strip(), int(num or 1)))
+            elif k == "look":
+                items.append(("look",))
+            elif k == "site":
+                items.append(("site", v))
             elif k in ("cg", "bgm", "sfx", "goto"):
                 items.append((k, v))
             else:
@@ -96,6 +128,19 @@ def compile_project(scenes, A):
                 for src, h in tails:
                     gotos.append((src, h, it[1]))
                 tails = []
+            elif k == "look":
+                # 只看圖的一頁：場景卡＋narrationGradient false，整頁不顯示對話框（有字的 CG 先讓人完整看一次）
+                seq += 1; cid = f"{sc['id']}-{seq:03d}"
+                add(cid, {"type": "scene", "title": f"{sc['id']} {sc['title']}", "background": cur_cg,
+                          "narrationGradient": False, "stage": {"actors": []}, "characterLayers": []})
+                first.setdefault(sc["id"], cid); tails = [(cid, None)]
+            elif k == "site":
+                seq += 1; cid = f"{sc['id']}-{seq:03d}"
+                add(cid, {"type": "miniGame", "title": f"{sc['id']} 片尾資訊", "miniGameHtml": site_shell(it[1]),
+                          "miniGamePresentation": "fullscreen", "miniGameSkippable": True, "miniGameReadVars": [], "miniGameWriteVars": [],
+                          "miniGameNote": f"薄殼而已，內容在 {SITE}{it[1]}.html", "background": cur_cg, "voiceMode": "off",
+                          "stage": {"actors": []}, "characterLayers": []})
+                first.setdefault(sc["id"], cid); tails = [(cid, None)]
             elif k == "choice":
                 seq += 1; cid = f"{sc['id']}-{seq:03d}"
                 key = re.sub(r"\d+$", "", it[1])
@@ -121,7 +166,11 @@ def compile_project(scenes, A):
                 if pend["sfx"]:
                     data["sfxUrl"] = line["sfxUrl"] = pend["sfx"]
                 if pend["set"]:
-                    data["type"] = "setVariable"; data["variableOps"] = pend["set"]
+                    # 變數另開一張不帶文字的 setVariable 卡；帶文字的話 Larch 不套自訂對話框（字壓在圖上、工具列消失）
+                    sid = cid + "s"
+                    add(sid, {"type": "setVariable", "title": f"{sc['id']} {sc['title']}", "variableOps": pend["set"],
+                              "background": cur_cg, "stage": {"actors": []}, "characterLayers": []})
+                    first.setdefault(sc["id"], sid); tails = [(sid, None)]
                 pend = {"bgm": None, "sfx": None, "set": []}
                 add(cid, data); first.setdefault(sc["id"], cid)
                 # 條件邊在預設邊之前（播放器先判有條件的，第一條無條件的當預設）
@@ -193,7 +242,9 @@ def needed(scenes):
 
 
 def main():
+    global SITE
     remote = "--remote" in sys.argv
+    SITE = SITE_REMOTE if remote else SITE_LOCAL
     scenes = parse(ROOT / "script/script.md")
     ap = V / "assets.json"
     A = json.loads(ap.read_text()) if ap.exists() else {}
