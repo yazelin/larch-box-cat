@@ -1,0 +1,47 @@
+<!--
+  《帶我一起走》標題畫面（settings.customInterfaces.title）。照 review/ui/mock.html 標題草圖（亞澤 12-06 說方向對）。
+  封面是紙箱裡露出的橘貓（titleCoverImage）；左上一張黃色紙牌寫書名，下面三張圖畫紙卡片當按鈕。
+  {{ui:名字}} 由 vn/build.py 換成素材網址。尺寸用 vw，手機直式改成置中直排。
+-->
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #fbf7ef; }
+.cover { position: relative; min-height: 100dvh; overflow: hidden; color: #3b2a1e;
+  font-family: var(--larch-project-font, "Iansui"), "Iansui", serif; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tag { position: absolute; left: 4.7vw; top: 4.7vw; width: 40.6vw; aspect-ratio: 681 / 347; display: flex; align-items: center; justify-content: center;
+  background: url("{{ui:title_tag}}") center / 100% 100% no-repeat; transform: rotate(-2deg); }
+h1 { margin: 0; padding-top: 2.2vw; font-weight: 400; font-size: 5.9vw; letter-spacing: .14em; white-space: nowrap;
+  -webkit-text-stroke: .12vw #3b2a1e; text-shadow: .25vw .25vw 0 #f0a04b; }
+.sub { position: absolute; left: 6.3vw; top: 25.5vw; padding: .3vw 1.1vw; border-radius: .3vw; font-size: 1.75vw;
+  color: #5a4636; background: rgba(251,247,239,.92); transform: rotate(-2deg); }
+nav { position: absolute; left: 7.8vw; top: 29.7vw; display: flex; flex-direction: column; gap: 1.1vw; }
+nav button { position: relative; width: 26.6vw; height: 6.3vw; padding-left: 8.1vw; display: flex; align-items: center;
+  border: 0; background: center / 100% 100% no-repeat; cursor: pointer; font: inherit; font-size: 2.5vw; color: #3b2a1e;
+  transition: transform .15s, filter .15s; }
+nav .b0 { background-image: url("{{ui:btn0}}"); }
+nav .b1 { background-image: url("{{ui:btn1}}"); transform: rotate(1.2deg); }
+nav .b2 { background-image: url("{{ui:btn2}}"); }
+nav button:hover, nav button:focus-visible { transform: rotate(-1deg) scale(1.05); filter: brightness(1.04) drop-shadow(0 .3vw .4vw rgba(90,60,30,.35)); outline: none; }
+nav button:active { transform: scale(.97); }
+nav button:disabled { opacity: .45; cursor: default; transform: none; filter: none; }
+nav button[hidden] { display: none; }
+@media (orientation: portrait) {
+  .tag { left: 50%; top: 8vh; width: 78vw; transform: translateX(-50%) rotate(-2deg); }
+  h1 { font-size: 11vw; padding-top: 4vw; }
+  .sub { left: 50%; top: calc(8vh + 44vw); transform: translateX(-50%) rotate(-2deg); font-size: 3.6vw; white-space: nowrap; }
+  nav { left: 50%; top: auto; bottom: 8vh; transform: translateX(-50%); gap: 2.4vw; }
+  nav button { width: 64vw; height: 15vw; padding-left: 19vw; font-size: 6vw; }
+}
+@media (prefers-reduced-motion: reduce) { nav button { transition: none; } }
+</style>
+<main class="cover">
+  <img class="art" data-larch-slot="cover" alt="">
+  <div class="tag"><h1 data-larch-slot="title">帶我一起走</h1></div>
+  <div class="sub">一隻貓，從一個紙箱，搬到另一個紙箱。</div>
+  <nav aria-label="遊戲選單">
+    <button class="b0" data-larch-action="start">開始</button>
+    <button class="b1" data-larch-action="continue">繼續</button>
+    <button class="b2" data-larch-action="settings">設定</button>
+  </nav>
+</main>
