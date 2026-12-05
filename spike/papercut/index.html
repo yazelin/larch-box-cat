@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙雕試做：箱子裡的世界</title>
+<style>
+  html,body{margin:0;height:100%;background:#1c130c;overflow:hidden;font-family:"Noto Serif TC","Noto Serif CJK TC","Noto Sans TC",serif}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;perspective:1400px}
+  #frame{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
+  svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* 箱蓋 */
+  .flap{position:absolute;top:0;height:100%;width:50%;background:#c8955c;transition:transform 2.6s cubic-bezier(.6,.02,.2,1);backface-visibility:hidden;
+        background-image:repeating-linear-gradient(90deg,rgba(80,45,15,.10) 0 2px,transparent 2px 9px),radial-gradient(ellipse at 50% 40%,#d6a66b,#a8743f);box-shadow:inset 0 0 80px rgba(60,30,10,.45)}
+  .flap.l{left:0;transform-origin:0 50%}
+  .flap.r{right:0;transform-origin:100% 50%}
+  .tape{position:absolute;left:50%;top:0;width:9%;height:100%;transform:translateX(-50%);background:rgba(214,190,140,.75);
+        background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 3px,transparent 3px 11px);box-shadow:0 0 6px rgba(0,0,0,.25);transition:opacity .6s}
+  .open .flap.l{transform:rotateY(-112deg)}
+  .open .flap.r{transform:rotateY(112deg)}
+  .open .tape{opacity:0}
+  /* 旁白紙條 */
+  #line{position:absolute;left:50%;bottom:7%;transform:translateX(-50%) rotate(-.6deg);max-width:70%;padding:.55em 1.3em;font-size:clamp(15px,2.3vw,30px);
+        color:#3a2412;background:#f1e2c6;box-shadow:0 3px 8px rgba(0,0,0,.4);opacity:0;transition:opacity .9s;letter-spacing:.06em;
+        clip-path:polygon(0 6%,3% 0,40% 4%,70% 0,100% 5%,98% 50%,100% 96%,62% 100%,30% 95%,0 100%,2% 50%)}
+  #line.show{opacity:1}
+  #choices{position:absolute;left:50%;top:9%;transform:translateX(-50%);display:flex;gap:2.5em;opacity:0;pointer-events:none;transition:opacity .6s}
+  #choices.show{opacity:1;pointer-events:auto}
+  #choices button{font:inherit;font-size:clamp(14px,2vw,26px);padding:.45em 1.4em;border:0;cursor:pointer;color:#2e1c0e;background:#e9cfa2;
+        box-shadow:0 4px 0 #8a5a2b,0 6px 12px rgba(0,0,0,.45);transform:rotate(-1.5deg);clip-path:polygon(4% 0,100% 3%,97% 100%,0 96%)}
+  #choices button:nth-child(2){transform:rotate(1.2deg)}
+  #choices button:hover{background:#f5ddb3}
+  #choices button:active{transform:translateY(3px)}
+  #restart{position:absolute;right:1.2%;top:2%;font:inherit;font-size:13px;color:#e9cfa2;background:transparent;border:1px solid #e9cfa288;padding:.3em .8em;cursor:pointer;opacity:.6}
+</style>
+</head>
+<body>
+<div id="stage"><div id="frame">
+<svg id="svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1a0d04" flood-opacity=".55"/>
+    </filter>
+    <filter id="shs" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1a0d04" flood-opacity=".5"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 0"/>
+    </filter>
+    <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffcf7a" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffb04a" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffb04a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cool" cx="50%" cy="50%" r="60%">
+      <stop offset=".55" stop-color="#7fa3c4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5d86ad" stop-opacity=".55"/>
+    </radialGradient>
+  </defs>
+  <g id="cam">
+    <rect x="-400" y="-300" width="2400" height="1500" fill="#3b2412"/>
+    <g id="deep"></g>
+    <g id="layers"></g>
+    <g id="walls">
+      <path d="M-400,-300 L2000,-300 L2600,-900 L-1000,-900Z" fill="#b98448"/>
+      <path d="M-400,1200 L2000,1200 L2600,1800 L-1000,1800Z" fill="#8f5f2e"/>
+      <path d="M-400,-300 L-400,1200 L-1000,1800 L-1000,-900Z" fill="#a66f38"/>
+      <path d="M2000,-300 L2000,1200 L2600,1800 L2600,-900Z" fill="#9d6833"/>
+      <path d="M-400,-300 L2000,-300 L2000,1200 L-400,1200Z" fill="none" stroke="#5a3415" stroke-width="10"/>
+    </g>
+  </g>
+  <rect id="coolRim" x="0" y="0" width="1600" height="900" fill="url(#cool)" pointer-events="none"/>
+  <rect x="0" y="0" width="1600" height="900" filter="url(#grain)" opacity=".35" pointer-events="none" style="mix-blend-mode:multiply"/>
+  <g id="dust" pointer-events="none"></g>
+</svg>
+<div class="flap l"></div><div class="flap r"></div><div class="tape"></div>
+<div id="choices"><button data-c="shy">縮回去</button><button data-c="sniff">聞一下</button></div>
+<div id="line"></div>
+<button id="restart">重來</button>
+</div></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg', W=1600, H=900, CX=800, CY=470;
+const $=s=>document.querySelector(s);
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const lerp=(a,b,t)=>a+(b-a)*t;
+// 固定亂數，讓每次產出的紙層一樣
+let seed=11;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+
+// ── 紙層：外框矩形挖掉一個有機曲線的洞 ──
+const N=11;
+const kraft=t=>{ // t: 0 前景 → 1 最深
+  const c0=[226,186,132],c1=[92,56,26];
+  return `rgb(${c0.map((v,i)=>Math.round(lerp(v,c1[i],Math.pow(t,1.15)))).join(',')})`;
+};
+function blob(rx,ry,ph,amp,wob){
+  const pts=[];
+  for(let i=0;i<=160;i++){
+    const a=i/160*Math.PI*2;
+    const k=1+amp*(Math.sin(3*a+ph[0])*.5+Math.sin(5*a+ph[1])*.3+Math.sin(8*a+ph[2])*.2)+wob*Math.sin(13*a+ph[3]);
+    pts.push([CX+Math.cos(a)*rx*k, CY+Math.sin(a)*ry*k]);
+  }
+  return 'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
+}
+const layers=[];
+const LG=$('#layers');
+for(let i=0;i<N;i++){
+  const t=i/(N-1);                     // 0 最外 → 1 最內
+  const rx=lerp(880,190,Math.pow(t,.85)), ry=lerp(560,120,Math.pow(t,.85));
+  const ph=[rnd()*6,rnd()*6,rnd()*6,rnd()*6];
+  const hole=blob(rx,ry,ph,.10+.05*rnd(),.012);
+  const d=`M-400,-300H2000V1200H-400Z ${hole}`;
+  const g=el('g',{class:'layer'});
+  el('path',{d,fill:kraft(t*.92),'fill-rule':'evenodd',filter:'url(#sh)'},g);
+  // 瓦楞紙切口：沿洞的邊緣畫一圈細密的直紋
+  el('path',{d:hole,fill:'none',stroke:'rgba(250,226,186,.55)','stroke-width':6},g);
+  el('path',{d:hole,fill:'none',stroke:'rgba(120,72,30,.22)','stroke-width':6,'stroke-dasharray':'1 2.4'},g);
+  el('path',{d:hole,fill:'none',stroke:'rgba(60,32,10,.35)','stroke-width':1},g);
+  layers.unshift({g,depth:1-t});      // 先放最內層
+  g.dataset.depth=(1-t).toFixed(3);
+}
+// 由深到淺疊上去，前景最後畫
+layers.sort((a,b)=>a.depth-b.depth).forEach(l=>LG.appendChild(l.g));
+
+// ── 最深處：記憶裡的舊家剪影（窗、紙箱、太陽光） ──
+const deep=$('#deep');
+el('rect',{x:-400,y:-300,width:2400,height:1500,fill:'#4a2c14'},deep);
+const memory=el('g',{opacity:.0,id:'memory'},deep);
+el('circle',{cx:CX,cy:CY-10,r:150,fill:'url(#warm)'},memory);
+const win=el('g',{transform:`translate(${CX-55},${CY-80})`},memory);
+el('rect',{x:0,y:0,width:110,height:90,fill:'#e9b765',opacity:.55},win);
+el('path',{d:'M55 0V90M0 45H110',stroke:'#4a2c14','stroke-width':6},win);
+[[CX-120,CY+40,70,50],[CX+50,CY+50,80,55],[CX-40,CY+70,60,40]].forEach(([x,y,w,h])=>{
+  el('rect',{x,y,width:w,height:h,fill:'#2c180a',opacity:.8},memory);
+  el('path',{d:`M${x} ${y}l${w*.25} -14h${w*.5}l${w*.25} 14`,fill:'#2c180a',opacity:.8},memory);
+});
+
+// ── 豆花：剪紙偶（身、頭、耳、尾各自一片） ──
+function cat(parent){
+  const root=el('g',{id:'cat',filter:'url(#shs)'},parent);
+  const tail=el('path',{id:'tail',d:'M60 40 C120 40 150 0 130 -40 C125 -55 108 -50 112 -36 C126 0 100 22 58 22Z',fill:'#d9792c'},root);
+  const body=el('g',{id:'body'},root);
+  el('path',{d:'M-110 60 C-120 -10 -60 -45 0 -45 C70 -45 120 -10 110 60Z',fill:'#e48a36'},body);
+  [[-70,-30],[-30,-42],[15,-42],[55,-32]].forEach(([x,y])=>el('path',{d:`M${x} ${y} q8 25 -4 48 l14 0 q10 -24 2 -48z`,fill:'#a9501c'},body));
+  const head=el('g',{id:'head'},root);
+  const ears=el('g',{},head);
+  const earL=el('path',{id:'earL',d:'M-58 -70 L-48 -128 L-12 -92Z',fill:'#e48a36'},ears);
+  const earR=el('path',{id:'earR',d:'M58 -70 L48 -128 L12 -92Z',fill:'#e48a36'},ears);
+  el('path',{d:'M-46 -82 L-44 -112 L-24 -92Z',fill:'#f2b6a0'},ears);
+  el('path',{d:'M46 -82 L44 -112 L24 -92Z',fill:'#f2b6a0'},ears);
+  el('path',{d:'M-72 -40 C-80 -110 80 -110 72 -40 C66 -2 -66 -2 -72 -40Z',fill:'#e48a36'},head);
+  [[-14,-98,-6,-70],[0,-100,0,-72],[14,-98,6,-70]].forEach(([x1,y1,x2,y2])=>el('path',{d:`M${x1} ${y1}L${x2} ${y2}`,stroke:'#a9501c','stroke-width':7,'stroke-linecap':'round'},head));
+  const eyes=el('g',{id:'eyes'},head);
+  el('ellipse',{cx:-28,cy:-46,rx:9,ry:11,fill:'#2a170a'},eyes);
+  el('ellipse',{cx:28,cy:-46,rx:9,ry:11,fill:'#2a170a'},eyes);
+  el('circle',{cx:-25,cy:-50,r:2.6,fill:'#fff4dc'},eyes);el('circle',{cx:31,cy:-50,r:2.6,fill:'#fff4dc'},eyes);
+  el('path',{d:'M-6 -28 L6 -28 L0 -21Z',fill:'#d9776b'},head);
+  el('path',{d:'M0 -21 q-8 9 -16 4 M0 -21 q8 9 16 4',fill:'none',stroke:'#7a3c18','stroke-width':2.4,'stroke-linecap':'round'},head);
+  return {root,head,body,tail,eyes,earL,earR};
+}
+// 貓放在第 7、8 層之間（中段深度）
+const catLayerIdx=7;
+const catWrap=el('g',{id:'catWrap'});
+LG.insertBefore(catWrap,layers[catLayerIdx].g);
+const C=cat(catWrap);
+
+// ── 志工的手：從外面伸進來（前景外側） ──
+const handG=el('g',{id:'hand',filter:'url(#shs)',opacity:0});
+LG.appendChild(handG);
+el('path',{d:'M260 0 L80 -18 C40 -22 40 30 80 28 L260 46Z',fill:'#7b5aa8'},handG); // 紫色袖子
+el('path',{d:'M90 -12 C40 -16 0 -14 -40 -8 C-62 -4 -62 10 -40 10 L-10 10 C-50 14 -52 28 -30 28 L0 26 C-36 32 -34 46 -12 44 L20 40 C0 50 6 60 26 56 L90 40Z',fill:'#f0c9a2'},handG);
+el('path',{d:'M-40 10 L0 10 M-30 28 L8 26 M-12 44 L24 40',stroke:'#c99a72','stroke-width':2.5,fill:'none'},handG);
+
+// ── 灰塵光點 ──
+const dust=$('#dust');const motes=[];
+for(let i=0;i<46;i++){const c=el('circle',{r:(rnd()*2.2+.6).toFixed(1),fill:'#ffe2b0',opacity:0},dust);motes.push({c,x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.15,vy:-(rnd()*.25+.05),p:rnd()*6})}
+
+// ── 狀態 ──
+const S={handY:60,handYT:60,catX:0,catXT:0,cam:0.32,camT:0.32,mx:0,my:0,tmx:0,tmy:0,t0:performance.now(),catY:40,catYT:40,catS:.78,catST:.78,headY:0,headYT:0,
+  blink:0,warm:0,warmT:0,hand:0,handT:0,handX:0,handXT:0,purr:0,memory:0,memoryT:0,cool:1,coolT:1,dust:0,dustT:0};
+addEventListener('pointermove',e=>{S.tmx=(e.clientX/innerWidth-.5)*2;S.tmy=(e.clientY/innerHeight-.5)*2;S.lastMove=performance.now()});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;S.tmx=Math.max(-1,Math.min(1,e.gamma/25));S.tmy=Math.max(-1,Math.min(1,(e.beta-40)/25));S.lastMove=performance.now()});
+
+function frame(now){
+  const t=(now-S.t0)/1000;
+  // 沒動滑鼠時自己慢慢飄
+  if(!S.lastMove||now-S.lastMove>2500){S.tmx=Math.sin(t*.23)*.35;S.tmy=Math.cos(t*.17)*.22}
+  const k=.06;
+  for(const key of ['handY','catX','cam','mx','my','catY','catS','headY','warm','hand','handX','memory','cool','dust'])S[key]+=(S[key+'T']??S['t'+key])!==undefined?((S[key+'T']??S['t'+key])-S[key])*(key==='cam'?.025:k):0;
+  // 鏡頭：整組放大（鑽進箱子）
+  const cam=S.cam;
+  $('#cam').setAttribute('transform',`translate(${CX} ${CY}) scale(${cam}) translate(${-CX} ${-CY})`);
+  // 視差：越前面的層移越多；呼嚕時整個世界輕輕震
+  const purr=S.purr>0?Math.sin(t*38)*S.purr*1.3:0;
+  layers.forEach((l,i)=>{
+    const d=l.depth, br=Math.sin(t*.8+i*.7)*1.2*d;
+    l.g.setAttribute('transform',`translate(${S.mx*d*-38+purr*d} ${S.my*d*-22+br}) `);
+  });
+  const dc=layers[catLayerIdx].depth;
+  // 貓：呼吸、頭的起伏、尾巴、耳朵
+  const breathe=1+Math.sin(t*1.9)*.022;
+  C.root.setAttribute('transform',`translate(${CX+S.catX+S.mx*dc*-38} ${CY+90+S.catY+S.my*dc*-22}) scale(${S.catS})`);
+  C.body.setAttribute('transform',`translate(0 ${-(breathe-1)*120}) scale(1 ${breathe})`);
+  C.head.setAttribute('transform',`translate(0 ${S.headY+Math.sin(t*1.9+.6)*1.5}) rotate(${Math.sin(t*.5)*3+S.purr*Math.sin(t*3)*4})`);
+  C.tail.setAttribute('transform',`rotate(${Math.sin(t*1.3)*9} 70 30)`);
+  const tw=(Math.sin(t*.9)>.97)?-14:0;C.earL.setAttribute('transform',`rotate(${tw} -40 -80)`);
+  const bl=((t%4.3)<.13)||S.purr>.5&&Math.sin(t*1.2)>.2;C.eyes.setAttribute('transform',`translate(0 -46) scale(1 ${bl?.12:1}) translate(0 46)`);
+  // 手
+  handG.setAttribute('opacity',Math.min(1,S.hand*1.4).toFixed(2));
+  handG.setAttribute('transform',`translate(${lerp(1900,1180,S.hand)+S.handX+S.mx*-40} ${CY+S.handY+S.my*-24}) scale(1.25)`);
+  // 暖光、冷色外框、記憶
+  $('#coolRim').setAttribute('opacity',(S.cool*.45).toFixed(2));
+  $('#memory').setAttribute('opacity',S.memory.toFixed(2));
+  // 呼嚕時暖光從最深處往外一層一層亮起來
+  layers.forEach((l,i)=>{const lit=Math.max(0,Math.min(1,S.warm*1.6-(l.depth)*1.2));l.g.firstChild.setAttribute('fill',mix(kraft((1-l.depth)*.92), lit))});
+  // 灰塵
+  motes.forEach(m=>{m.x+=m.vx+S.mx*.05;m.y+=m.vy;if(m.y<-10){m.y=H+10;m.x=rnd()*W}
+    m.c.setAttribute('cx',m.x.toFixed(1));m.c.setAttribute('cy',m.y.toFixed(1));m.c.setAttribute('opacity',(S.dust*(.35+.35*Math.sin(t*1.5+m.p))).toFixed(2))});
+  requestAnimationFrame(frame);
+}
+function mix(rgb,lit){const a=rgb.match(/\d+/g).map(Number),w=[255,196,110];return `rgb(${a.map((v,i)=>Math.round(lerp(v,(v*.55+w[i]*.45),lit))).join(',')})`}
+
+// ── 旁白與流程 ──
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const line=$('#line');
+async function say(s,ms=3000){line.classList.remove('show');await wait(450);line.textContent=s;line.classList.add('show');await wait(ms)}
+let trust=0,shy=0,busy=false;
+function choose(){return new Promise(r=>{$('#choices').classList.add('show');$('#choices').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('#choices').classList.remove('show');r(c)}})}
+async function run(){
+  document.body.classList.remove('open');trust=0;shy=0;
+  Object.assign(S,{handYT:60,catXT:0,camT:.32,catYT:40,catST:.78,headYT:0,warmT:0,handT:0,handXT:0,purr:0,memoryT:0,coolT:1,dustT:0});
+  S.cam=.32;line.classList.remove('show');
+  await wait(900);
+  await say('有一個人放了一個紙箱進來。',2600);
+  line.classList.remove('show');
+  document.body.classList.add('open');await wait(1400);
+  S.camT=1.0;S.dustT=1;await wait(1600);
+  await say('我馬上就鑽進去了。',2600);
+  S.coolT=.35;S.memoryT=.55;
+  await say('箱子裡面很暗、很窄，剛好裝得下我。',3200);
+  await say('在箱子裡，外面的聲音好像小了一點。',3200);
+  S.catYT=20;S.headYT=-6;
+  await say('每天早上，有一隻手伸到箱子旁邊。',2800);
+  S.handT=1;S.coolT=.7;await wait(1500);
+  while(trust<3){
+    line.classList.remove('show');
+    const c=await choose();
+    if(c==='shy'){
+      S.catYT=70;S.catST=.7;S.headYT=18;S.memoryT=.8;
+      if(shy===0){shy++;await say('我把頭縮回箱子最裡面。',2600);S.handXT=200;await say('過了很久，她把手收回去了。',2600);S.handXT=0;await say('第二天早上，她還是來了。',2400)}
+      else{trust++;S.handXT=0;await say('可是這一次，她的手就放在那裡，不動。',3000);await say('我從箱子的縫看著它，看了很久。',2800)}
+      S.catYT=30;S.catST=.78;S.headYT=0;
+    }else{
+      trust++;S.catYT=0;S.catST=.86;S.headYT=-22;S.memoryT=.4;S.handXT=-215;S.handYT=18;S.catXT=40;
+      if(trust===1)await say('我把鼻子伸出去一點點。碰到她的手指頭，冷冷的。',3200);
+      else if(trust===2){S.warmT=.35;await say('這次手指頭是溫的。那是每天早上來的人的味道。',3400)}
+      if(trust<3){S.catYT=25;S.catST=.8;S.headYT=-6;S.handXT=-120;S.handYT=40;S.catXT=0}
+    }
+  }
+  // 第三次：用臉頰碰她的手，呼嚕
+  S.catYT=-12;S.catST=.92;S.headYT=-30;S.handXT=-200;S.handYT=4;S.catXT=60;S.coolT=0;S.memoryT=0;
+  await say('這一次，我把頭伸出去，用臉頰碰她的手。',3200);
+  S.warmT=1;S.purr=1;
+  await say('我發出了呼嚕呼嚕的聲音。我好久沒有這樣了。',4200);
+  S.purr=.35;
+}
+$('#restart').onclick=()=>run();
+requestAnimationFrame(frame);run();
+</script>
+</body>
+</html>
