@@ -139,7 +139,7 @@
     "art/test/t1b_old_home_childlike.png",
     "art/cg/cat_ref.png"
    ],
-   "prompt": "Seen from inside a cage through the open front of a cardboard box: in the corridor outside, legs of people walking past; one person carries a fluffy white cat in their arms away; another carries a tiny kitten. Inside the cage in front, only the orange tabby cat's striped tail and ears are visible at the edge of the box. Cool blue colors, the people walking away drawn smaller."
+   "prompt": "Seen from inside a cage through the open front of a cardboard box: in the corridor outside, legs of people walking past; one person carries a small grey kitten in their arms away; another person carries a small calico kitten (white with orange and black patches). Both carried animals are tiny young kittens. Inside the cage in front, only the orange tabby cat's striped tail and ears are visible at the edge of the box. The two visitors are strangers: one wears a dark navy blue coat with navy sleeves, the other wears a brown coat with brown sleeves and grey trousers. Cool blue colors, the people walking away drawn smaller."
   },
   {
    "id": "d_crouch",
@@ -345,9 +345,11 @@
   {
    "id": "note_closeup",
    "refs": [
-    "art/test/t1b_old_home_childlike.png"
+    "art/test/t1b_old_home_childlike.png",
+    "art/ref/note_closeup_draft.png",
+    "art/ref/note_closeup_v1.png"
    ],
-   "prompt": "A crumpled piece of white paper, unfolded flat, filling the picture, with fold creases. Written on it with fat crayon by a seven-year-old child, big uneven wobbly handwriting in Traditional Chinese with some Zhuyin phonetic symbols, exactly these five lines from top to bottom:\n小咪ㄆㄚˋ打雷\n打雷的時候 要ㄅㄠˋ她\n她喜歡ㄓˇ箱\n對不ㄑㄧˇ\n小芽\nAt the top of the paper, a simple child's crayon drawing of a little girl with two pigtails and a pink shirt hugging an orange tabby cat; in the bottom corner, a small orange tabby cat inside a box and a red heart. Only these two drawings and the writing are on the paper. Some letters are crossed out and rewritten. (This picture is the exception: it must contain exactly that handwritten text and nothing else written.)"
+   "prompt": "Layout: a top-down view of a plain wooden table drawn in brown crayon. The top fifth of the picture is empty wooden table. Below that, one small unfolded paper lies flat on the table, centred left-to-right; the paper is about 40 percent of the picture width, its top edge at about 20 percent of the picture height and its bottom edge at about 60 percent. Wooden table shows on all four sides of the paper. The bottom 40 percent of the picture is only empty wooden table surface with wood grain, nothing written there. The second reference image is a rough layout sketch showing exactly where the paper sits; redraw the whole picture fresh as one crayon drawing in that layout. The third reference image is the approved note: copy everything on the paper from it exactly, same lines, same Zhuyin, same crossed-out letter, same drawings, same colours. On the paper, written with fat crayon by a seven-year-old child, big uneven wobbly handwriting in Traditional Chinese with some Zhuyin phonetic symbols, exactly these five lines from top to bottom:\n小咪ㄆㄚˋ打雷\n打雷的時候 要ㄅㄠˋ她\n她喜歡ㄓˇ箱\n對不ㄑㄧˇ\n小芽\nAt the top of the paper, the child's crayon drawing of a little girl with two pigtails and a pink shirt hugging an orange tabby cat; in the paper's bottom-right corner, a small orange tabby cat inside a box and a red heart. One letter in the third line is crossed out and rewritten. (This picture is the exception: it must contain exactly that handwritten text on the paper and nothing else written anywhere.)"
   },
   {
    "id": "b_granny_box",
@@ -425,10 +427,11 @@
   {
    "id": "e_reply",
    "refs": [
-    "art/cg/note_closeup.png",
-    "art/test/t1b_old_home_childlike.png"
+    "art/test/t1b_old_home_childlike.png",
+    "art/ref/e_reply_draft.png",
+    "art/ref/e_reply_v1.png"
    ],
-   "prompt": "The same crumpled child's crayon note as in the first reference image, filling the picture, with exactly the same crayon writing and drawing. Below the crayon writing, at the bottom of the paper, one new line has been added in a grown-up's casual handwriting with a blue ballpoint pen, written clearly and large enough to read easily, in Traditional Chinese, exactly:\n收到了。我會好好照顧她。\n(This picture is the exception: it must contain the handwritten text; keep the child's crayon text from the reference unchanged.)"
+   "prompt": "Layout: a top-down view of a plain wooden table drawn in brown crayon. The top fifth of the picture is empty wooden table. Below that, one small unfolded paper lies flat on the table, centred left-to-right; the paper is about 40 percent of the picture width, its top edge at about 20 percent of the picture height and its bottom edge at about 60 percent. Wooden table shows on all four sides of the paper. The bottom 40 percent of the picture is only empty wooden table surface with wood grain, nothing written there. The second reference image is a rough layout sketch showing exactly where the paper sits; redraw the whole picture fresh as one crayon drawing in that layout. The third reference image is the approved note: copy everything on the paper from it exactly, same lines, same Zhuyin, same crossed-out letter, same drawings, same colours. On the paper: the same child's crayon writing and drawings as the approved note (five crayon lines: 小咪ㄆㄚˋ打雷 / 打雷的時候 要ㄅㄠˋ她 / 她喜歡ㄓˇ箱 with one crossed-out letter / 對不ㄑㄧˇ / 小芽), and below them, still on the paper near its bottom edge, one line in a grown-up's casual handwriting with a blue ballpoint pen, written clearly and large enough to read, in Traditional Chinese, exactly:\n收到了。我會好好照顧她。\n(This picture is the exception: it must contain exactly that handwritten text on the paper and nothing else written anywhere.)"
   },
   {
    "id": "end_meitan",
@@ -437,6 +440,14 @@
     "art/cg/meitan_ref.png"
    ],
    "prompt": "A child's crayon drawing on a big white page: the old black cat Meitan sleeps peacefully curled up on a soft round cushion in a patch of warm sunlight, a few small crayon flowers and stars around him. Lots of white paper, gentle and calm. The second reference image is the old black cat Meitan: solid black fur, grey muzzle, yellow-green eyes, a small white star-shaped patch on the chest, bent tip on the left ear; draw him exactly like that."
+  },
+  {
+   "id": "c_sniff_shy",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png"
+   ],
+   "prompt": "Close-up, a tense careful first try: the orange tabby cat inside a cardboard box pushes only the tip of her pink nose a tiny bit past the box opening toward a still human fingertip. Her ears are flattened back, her eyes are wide open and round, her body stays deep inside the box, one front paw frozen at the box edge. The human hand with a purple sleeve rests motionless, held low and open, a short gap still between nose and finger. Cool quiet soft blue crayon background, plain strokes, a hushed holding-breath mood. The volunteer's sleeves are purple. Seen slightly from the side at the cat's eye level."
   }
  ]
 }
