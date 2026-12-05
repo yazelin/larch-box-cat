@@ -1,0 +1,5 @@
+art/cg/
+*.png
+!art/test/*.png
+node_modules/
+site/dist/
