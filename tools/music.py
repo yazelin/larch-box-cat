@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""《帶我一起走》的配樂：走 .11 gemini-web /api/music（做法照 ~/larch-mimic-reborn/tools/music.py），產完切循環、-16 LUFS。
+"""《第一個上車的是我》的配樂：走 .11 gemini-web /api/music（做法照 ~/larch-mimic-reborn/tools/music.py），產完切循環、-16 LUFS。
 網址從 ~/larch-eleven-minutes/art/music.py 讀、金鑰從 ~/.bashrc 的 GEMINI_IMAGE_KEY 讀，都不進 repo。
   python3 tools/music.py gen [名字…]   → music/raw/<名字>.mp3（不進 repo）
   python3 tools/music.py loop [名字…]  → music/out/bgm-<名字>.mp3"""
