@@ -4,7 +4,7 @@
 本機版輸出 vn/project.json；--remote 時讀 vn/media.json 把本機路徑換成雲端網址，輸出 vn/project_remote.json。
 --remote --cdn 再用 vn/cdn.json 把 CG、配樂、音效換成 jsDelivr 網址（介面零件的網址在別處組，仍走 Larch 媒體庫）。
 相同輸入產生相同輸出（沒有時間戳、沒有亂數）。格式見 docs/script-format.md。"""
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,13 +138,20 @@ def compile_project(scenes, A):
                           "narrationGradient": False, "stage": {"actors": []}, "characterLayers": []})
                 first.setdefault(sc["id"], cid); tails = [(cid, None)]
             elif k == "pause":
-                # 無字停頓頁：淡出切進來（800ms 是上限：對話卡接無字場景卡時轉場 ≥1000ms，轉場中連點會卡在半暗的畫面，2026-12-06 本機實測）、配樂同時淡出、停 it[1] 毫秒自己往下（不能點掉），下一張卡慢淡入
+                # 無字停頓頁。對話卡直接用慢淡出轉場接無字場景卡，轉場中連點會卡在半暗的畫面（雲端 800ms 也卡，2026-12-06 實測），
+                # 所以先接一張同背景、不轉場、50ms 自己走的無字橋接卡，再從橋接卡淡出 1.5 秒進停頓頁（轉場時畫面上沒有對話框可點）。
+                seq += 1; bid = f"{sc['id']}-{seq:03d}"
+                add(bid, {"type": "scene", "title": f"{sc['id']} 停頓前", "background": nodes[-1]["data"].get("background", cur_cg),
+                          "narrationGradient": False, "transition": "none",
+                          "autoAdvance": {"enabled": True, "mode": "delay", "delayMs": 50, "uninterruptible": True},
+                          "stage": {"actors": []}, "characterLayers": []})
+                tails = [(bid, None)]
                 seq += 1; cid = f"{sc['id']}-{seq:03d}"
                 add(cid, {"type": "scene", "title": f"{sc['id']} 停頓", "background": cur_cg, "narrationGradient": False,
-                          "transition": "fade", "transitionMs": 800, "bgmAction": "fadeOut", "bgmFadeOutMs": 1500,
+                          "transition": "fade", "transitionMs": 1500, "bgmAction": "fadeOut", "bgmFadeOutMs": 1500,
                           "autoAdvance": {"enabled": True, "mode": "delay", "delayMs": it[1], "uninterruptible": True},
                           "stage": {"actors": []}, "characterLayers": []})
-                first.setdefault(sc["id"], cid); tails = [(cid, None)]; pend["trans"] = 2000
+                first.setdefault(sc["id"], bid); tails = [(cid, None)]; pend["trans"] = 2000
             elif k == "site":
                 seq += 1; cid = f"{sc['id']}-{seq:03d}"
                 add(cid, {"type": "miniGame", "title": f"{sc['id']} 片尾資訊", "miniGameHtml": site_shell(it[1]),
@@ -206,6 +213,9 @@ def compile_project(scenes, A):
     edges.sort(key=lambda e: order[id(e)])
     for i, e in enumerate(edges):
         e["id"] = f"e{i:03d}-{e['source']}-{e['target']}"
+    st = os.environ.get("TEST_START")  # 只給雲端測試用：從指定的卡開始播（測完要不帶它重新 build、push）
+    if st:
+        k = next(i for i, n in enumerate(nodes) if n["id"] == st); nodes.insert(0, nodes.pop(k))
     nodes[0]["data"]["start"] = True
     nodes[-1]["data"]["chapterEnd"] = True
     for i, nd in enumerate(nodes):
