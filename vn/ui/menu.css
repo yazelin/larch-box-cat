@@ -1,6 +1,6 @@
 /* larch-skill-part: menu */
 /* @larch-params { "accent": { "type": "color", "label": "主色", "default": "#e07a1f" } } */
-/* 《帶我一起走》設定、存讀檔、對話紀錄：白色圖畫紙＋棕色蠟筆框，橘色當主色。平台工具列在 playerQuickActions 關掉，換成對話框裡自己的蠟筆圖示。 */
+/* 《第一個上車的是我》設定、存讀檔、對話紀錄：白色圖畫紙＋棕色蠟筆框，橘色當主色。平台工具列在 playerQuickActions 關掉，換成對話框裡自己的蠟筆圖示。 */
 :scope:is([data-larch-ui="settings"], [data-larch-ui="save"], [data-larch-ui="history"]) {
   --vn-settings-surface: #fbf7ef !important; --vn-settings-accent: var(--skin-accent, #e07a1f) !important; --vn-settings-text: #3b2a1e !important;
   --vn-settings-button: #f3e6cf !important; --vn-settings-button-text: #3b2a1e !important; --vn-settings-border: rgba(120,72,40,.45) !important; --vn-settings-radius: 10px !important;
