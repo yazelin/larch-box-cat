@@ -7,7 +7,8 @@ const browser = await chromium.launch({ args: ['--mute-audio'] });
 const inFrames = async (page, fn) => { for (const f of page.frames()) { try { if (await f.evaluate(fn)) return true; } catch (e) {} } return false; };
 for (const card of cards) {
   await fetch(new URL('/api/lp/card', base), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ card }) });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const [VW, VH] = (process.env.VIEW || '1280x720').split('x').map(Number);  // VIEW=1920x1080 改視窗尺寸
+  const page = await browser.newPage({ viewport: { width: VW, height: VH } });
   await page.goto(`${base}?card=${card}`); await page.waitForTimeout(6000);
   await inFrames(page, () => { const b = [...document.querySelectorAll('button')].find(x => /^開始/.test(x.textContent.replace(/\s/g, '')) && x.getClientRects().length); if (b) { b.click(); return true; } return false; });
   await page.waitForTimeout(5000);
