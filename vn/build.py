@@ -4,7 +4,7 @@
 本機版輸出 vn/project.json；--remote 時讀 vn/media.json 把本機路徑換成雲端網址，輸出 vn/project_remote.json。
 --remote --cdn 再用 vn/cdn.json 把 CG、配樂、音效換成 jsDelivr 網址（介面零件的網址在別處組，仍走 Larch 媒體庫）。
 相同輸入產生相同輸出（沒有時間戳、沒有亂數）。格式見 docs/script-format.md。"""
-import json, os, re, sys
+import base64, json, os, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +18,6 @@ VARS = ("trust", "shy")
 SITE_REMOTE = "https://yazelin.github.io/larch-box-cat/"   # 公開站正式網址（GitHub Pages），上線前 iframe 讀不到，殼會顯示退路
 SITE_LOCAL = "http://127.0.0.1:5190/"                      # 本機驗證：site/dist 用 python3 -m http.server 5190 起站
 SITE = SITE_LOCAL
-A_CSS = None  # CSS 部位（choices、menu）用的素材表：--cdn 時仍是 Larch 媒體庫網址，因為 CSS 部位的 url() 只認 R2／larch.ink（見 ~/larch-vn-skill/interface-skills.md）
 
 
 def site_shell(page):
@@ -251,11 +250,12 @@ def compile_project(scenes, A):
 
 
 def ui_part(name, A):
-    if A_CSS is not None:  # CSS 部位用到的圖，在每個部位都用同一個媒體庫網址：標題畫面先載過，第一個選項出現時已在快取，不會先閃出沒底圖的字
-        css_keys = {"ui/" + k for f in ("choices.css", "menu.css") for k in re.findall(r"\{\{ui:([a-z0-9_]+)\}\}", (V / "ui" / f).read_text(encoding="utf-8"))}
-        A = {k: (A_CSS[k] if name.endswith(".css") or k in css_keys else v) for k, v in A.items()}
     """vn/ui/ 的介面檔，{{ui:名字}} 換成 assets.json 的 ui/名字：本機路徑加 /files/（larch-preview 從 vn/ 供檔），雲端是媒體庫網址。"""
     def url(m):
+        # 雲端的 CSS 部位（choices、menu）：url() 只認 R2／larch.ink，jsDelivr 會被靜默擋掉；媒體庫網址又要等選項出現才開始抓，
+        # 第一次會先閃出沒有紙條的字（標題 iframe 預載的快取分區不同，用不到）。所以直接寫成 data URI，不必另外下載。
+        if name.endswith(".css") and SITE == SITE_REMOTE:
+            return "data:image/webp;base64," + base64.b64encode((ROOT / "art/ui/web" / (m.group(1) + ".webp")).read_bytes()).decode()
         v = A.get("ui/" + m.group(1))
         if not v: raise SystemExit(f"vn/ui/{name} 用到 ui/{m.group(1)}，assets.json 沒有")
         return "/files/" + v if v.startswith("local/") else v
@@ -271,7 +271,7 @@ def needed(scenes):
 
 
 def main():
-    global SITE, A_CSS
+    global SITE
     remote = "--remote" in sys.argv
     SITE = SITE_REMOTE if remote else SITE_LOCAL
     scenes = parse(ROOT / "script/script.md")
@@ -292,7 +292,6 @@ def main():
         def cdn(local):
             for a, b in REPO_DIR.items():
                 if local.startswith(a): return C["assets"].get(b + local[len(a):])
-        A_CSS = dict(A)  # 換 jsDelivr 前的媒體庫網址，給 CSS 部位用
         A0 = json.loads(ap.read_text())
         A = {k: (cdn(A0[k]) or v) for k, v in A.items()}
     P = compile_project(scenes, A)
