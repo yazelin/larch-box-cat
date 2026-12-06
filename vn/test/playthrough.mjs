@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 const URL0 = process.argv[2] || 'http://127.0.0.1:5181/';
 const mode = process.argv.includes('--shy') ? 'shy' : 'sniff';
+const firstOnly = process.argv.includes('--first-choice');  // 只驗到第一個選項頁的底圖就停（負控制用）
 const shots = process.argv.find((a, i) => i > 2 && !a.startsWith('--'));
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
@@ -72,6 +73,17 @@ for (let step = 0; step < 3000; step++) {
   const want = pick('爬進紙箱') || pick('躲進箱子') || (mode === 'sniff' ? pick('聞一下') : pick('縮回去'));
   if (want) {
     if (shots && choices < 9) await page.screenshot({ path: `${shots}/${mode}-choice${choices}.png` });
+    // 選項鈕要有蠟筆紙條底圖：讀 computed background-image，實際載一次，naturalWidth>0 才算
+    const bgs = (await inFrames(async () => { const out = [];
+      for (const b of document.querySelectorAll('[data-larch-ui="choice"]')) { if (!b.getClientRects().length) continue;
+        const bi = getComputedStyle(b).backgroundImage, u = (bi.match(/url\("?([^")]+)"?\)/) || [])[1];
+        const w = u ? await new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth); im.onerror = () => r(0); im.src = u; setTimeout(() => r(0), 15000); }) : 0;
+        out.push({ text: b.textContent.trim(), bg: bi.slice(0, 120), w }); }
+      return out; })).flat();
+    const nobg = bgs.filter(x => !x.w);
+    log.push(`[選項底圖 ${bgs.length} 顆：${bgs.map(x => `${x.text}=${x.w ? x.w + 'px ' + new URL(x.bg.match(/url\("?([^")]+)/)[1]).host : '沒有（' + x.bg + '）'}`).join('、')}]`);
+    if (!bgs.length || nobg.length) { failed = `選項鈕沒有底圖：${bgs.length ? nobg.map(x => x.text).join('、') : '找不到選項鈕'}`; break; }
+    if (firstOnly) { ended = true; log.push('[--first-choice：第一個選項頁驗完就停]'); break; }
     await clickText(new RegExp(want + '$')); log.push(`[選 ${want}]`); choices++; await page.waitForTimeout(1200); last = ''; continue;
   }
   if (s.line !== last) { if (s.line) log.push(s.line); last = s.line; same = 0; } else if (++same > 60) { if (shots) await page.screenshot({ path: `${shots}/${mode}-stuck.png` }); log.push(`[卡住時的按鈕：${s.btns.join('|')}　背景：${s.bg}]`); break; }
@@ -88,6 +100,6 @@ console.log('webp／mp3 來源網域：' + JSON.stringify(hosts));
 if (other.size) console.log('不是 jsDelivr 的 webp／mp3：\n  ' + [...other].join('\n  '));
 console.log(`載到的音檔 ${heard.size} 個：${[...heard].sort().join(' ')}`);
 if (failed) ended = false;
-console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? '走到片尾，按一次結束就回標題' : '卡住：' + last)}`);
+console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? (firstOnly ? '第一個選項頁的底圖都有載入' : '走到片尾，按一次結束就回標題') : '卡住：' + last)}`);
 await browser.close();
 process.exit(ended ? 0 : 1);
