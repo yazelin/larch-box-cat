@@ -13,3 +13,7 @@ audio/sfx_raw/
 audio/sfx_ctrl/
 audio/sfx_cand/
 __pycache__/
+# build 產物（vn/build.py、tools/cdn.py 乾跑會重產）
+vn/project.json
+vn/project_remote.json
+vn/cdn.json
