@@ -25,5 +25,6 @@ try:
     r = urllib.request.urlopen(req, timeout=300); out = json.loads(r.read())
 except urllib.error.HTTPError as e:
     raise SystemExit(f"發布失敗 {e.code} {e.read()[:500].decode('utf-8', 'replace')}")
+if isinstance(out.get("game", {}).get("project"), dict): out["game"]["project"] = {"id": out["game"]["project"].get("id"), "省略": "回應附帶整份專案，存檔時拿掉"}
 json.dump({"request": body, "response": out}, open(os.path.join(V, "publish_response.json"), "w"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:1500])
