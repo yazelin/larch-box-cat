@@ -24,11 +24,11 @@
 
 ## 音效出處（2026-12-06 從 Freesound 下載，只收授權欄寫 CC0 的錄音）
 
-貓叫、呼嚕、收容所、打雷的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯與響度處理見 tools/sfx_make.py。腳步、敲門、心跳用 Larch 內建音效。
+貓叫、呼嚕、收容所、打雷、腳步、敲門、心跳的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯見 tools/sfx_make.py，響度標準與最後輸出見 tools/sfx_final.py。
 
 | 用在哪裡 | 聲音 | 作者 | 授權 | 網址 |
 |---|---|---|---|---|
-| 空屋夜裡，聽到腳步聲輕叫一聲（B 空屋） | 〈Mavis_cat-meow-soft_01〉，剪 1.2 秒 | TBMcQueen | CC0 1.0 公眾領域 | https://freesound.org/people/TBMcQueen/sounds/825631/ |
+| 空屋夜裡，聽到腳步聲輕叫一聲（B 空屋） | 〈questioning cat meow beanie 20240915-084601〉，剪 1.45 秒 | todorrobot | CC0 1.0 公眾領域 | https://freesound.org/people/todorrobot/sounds/754586/ |
 | 煤炭陪坐時的低喉音（B 空屋） | 〈cat mrrr.flac〉，剪開頭 2.6 秒 | arseniiv | CC0 1.0 公眾領域 | https://freesound.org/people/arseniiv/sounds/241857/ |
 | 收容所的聲音：遠處的狗叫（C 收容所） | 〈R01-51-Multiple Dogs Barking Inside.wav〉，低通、壓小聲，混音 | craigsmith | CC0 1.0 公眾領域 | https://freesound.org/people/craigsmith/sounds/479628/ |
 | 收容所的聲音：沖地板的水聲（C 收容所） | 〈Waterhose-Water on pavement.wav〉，壓小聲，混音 | Stefanimator | CC0 1.0 公眾領域 | https://freesound.org/people/Stefanimator/sounds/242754/ |
@@ -37,8 +37,13 @@
 | 煤炭不見了，一直叫到沒有聲音（C 收容所） | 〈Tom cat meow.wav〉，取五聲，逐聲調小、逐聲收掉高頻，做出越叫越啞 | tosha73 | CC0 1.0 公眾領域 | https://freesound.org/people/tosha73/sounds/506723/ |
 | 舊家打雷的晚上，小芽抱著我（A 舊家） | 〈Thunderclap〉，從主雷前 0.15 秒起剪 6 秒，最後 2 秒淡出 | Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/Fission9/sounds/534023/ |
 | 新家打雷那一聲（E 新家） | 〈Thunder big crack explosive close ms 77mel 190903.flac〉，從主雷前 0.15 秒起剪 6 秒，最後 2 秒淡出 | TRP | CC0 1.0 公眾領域 | https://freesound.org/people/TRP/sounds/574412/ |
-| 「雷又響了」「雷一直響」的遠雷（A 舊家、E 新家） | 〈Distant Thunder 3〉，剪 7 秒，調小聲，最後 2 秒淡出 | Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/Fission9/sounds/581124/ |
-| 被叫「豆花」時回應一聲（E 新家） | 〈female cat short meoow〉，整段 0.7 秒 | Lupsi | CC0 1.0 公眾領域 | https://freesound.org/people/Lupsi/sounds/448018/ |
+| 舊家打雷第二聲，小芽說不怕的時候（A 舊家） | 〈230713 Thunder, close crack crash big〉，從雷聲起頭剪 6 秒，最後 2 秒淡出 | TRP | CC0 1.0 公眾領域 | https://freesound.org/people/TRP/sounds/717907/ |
+| 「雷又響了」的遠雷（E 新家） | 〈Distant Thunder 3〉，剪 7 秒，最後 2 秒淡出 | Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/Fission9/sounds/581124/ |
+| 「雷一直響」，雷一陣一陣接著打（A 舊家、E 新家） | 〈Thunder big crack explosive close〉和〈Thunder, Close〉錯開疊成 8.5／10.6 秒兩段（後者剪在鳥叫之前），最後 2 秒淡出 | TRP、Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/TRP/sounds/574412/ 、https://freesound.org/people/Fission9/sounds/505113/ |
+| 大人提著籠子往門口走的腳步（A 舊家） | 〈Footsteps indoors wood floor.wav〉，剪 4 秒 | jedg | CC0 1.0 公眾領域 | https://freesound.org/people/jedg/sounds/505832/ |
+| 門開之前的敲門聲（B 空屋） | 〈Knock on Door/Wood, Knocking 3 Times on Wood〉，整段 1.6 秒 | sukondi | CC0 1.0 公眾領域 | https://freesound.org/people/sukondi/sounds/553297/ |
+| 整個箱子被抱起來時的心跳（D 收容所） | 〈heartbeat.mp3〉，整段 3.6 秒 | ZHRØ | CC0 1.0 公眾領域 | https://freesound.org/people/ZHR%C3%98/sounds/551437/ |
+| 被叫「豆花」時回應一聲（E 新家） | 〈Meow (Gentle)〉，剪 1 秒 | sokworks | CC0 1.0 公眾領域 | https://freesound.org/people/sokworks/sounds/866536/ |
 | 新家半夜，睡在腳邊的輕呼嚕（E 新家） | 〈MISC_Int_Cat_Purring_002.wav〉，剪另一段 6 秒，調小聲 | conleec | CC0 1.0 公眾領域 | https://freesound.org/people/conleec/sounds/149487/ |
 
 ## 劇本因此做的調整
