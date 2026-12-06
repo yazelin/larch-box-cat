@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 V = ROOT / "vn"
-TITLE = "帶我一起走"
+TITLE = "第一個上車的是我"
 DESC = "一隻被搬家留下的橘貓，從一個紙箱，搬到另一個紙箱。改編自幾則真實的新聞。"
 NAMES = {"小芽": "小芽", "媽媽": "小芽的媽媽", "爸爸": "小芽的爸爸", "阿嬤": "阿嬤", "志工": "早上來的人", "來看貓的人": "來看貓的人", "新主人": "蹲很久的人"}
 CHAR_IDS = {"小芽": "xiaoya", "媽媽": "mom", "爸爸": "dad", "阿嬤": "grandma", "志工": "volunteer", "來看貓的人": "visitor", "新主人": "adopter"}
@@ -77,6 +77,8 @@ def parse(path):
                 items.append(("look",))
             elif k == "site":
                 items.append(("site", v))
+            elif k == "pause":
+                items.append(("pause", int(v)))
             elif k in ("cg", "bgm", "sfx", "goto"):
                 items.append((k, v))
             else:
@@ -92,7 +94,7 @@ def parse(path):
 
 def compile_project(scenes, A):
     nodes, edges = [], []
-    first, cur_cg, pend = {}, "", {"bgm": None, "sfx": None, "set": []}
+    first, cur_cg, pend = {}, "", {"bgm": None, "sfx": None, "set": [], "trans": None}
     tails = []          # 上一張卡等著接到「下一張」的出口：[(card_id, handle)]
     pending_if = []     # 等著接到目標場的條件：[(card_id, var, n, target)]
     gotos = []          # [(card_id, handle, target)]
@@ -135,10 +137,19 @@ def compile_project(scenes, A):
                 add(cid, {"type": "scene", "title": f"{sc['id']} {sc['title']}", "background": cur_cg,
                           "narrationGradient": False, "stage": {"actors": []}, "characterLayers": []})
                 first.setdefault(sc["id"], cid); tails = [(cid, None)]
+            elif k == "pause":
+                # 無字停頓頁：慢淡出切進來、配樂同時淡出、停 it[1] 毫秒自己往下（不能點掉），下一張卡慢淡入
+                seq += 1; cid = f"{sc['id']}-{seq:03d}"
+                add(cid, {"type": "scene", "title": f"{sc['id']} 停頓", "background": cur_cg, "narrationGradient": False,
+                          "transition": "fade", "transitionMs": 1500, "bgmAction": "fadeOut", "bgmFadeOutMs": 1500,
+                          "autoAdvance": {"enabled": True, "mode": "delay", "delayMs": it[1], "uninterruptible": True},
+                          "stage": {"actors": []}, "characterLayers": []})
+                first.setdefault(sc["id"], cid); tails = [(cid, None)]; pend["trans"] = 2000
             elif k == "site":
                 seq += 1; cid = f"{sc['id']}-{seq:03d}"
                 add(cid, {"type": "miniGame", "title": f"{sc['id']} 片尾資訊", "miniGameHtml": site_shell(it[1]),
-                          "miniGamePresentation": "fullscreen", "miniGameSkippable": True, "miniGameReadVars": [], "miniGameWriteVars": [],
+                          "miniGamePresentation": "fullscreen", "miniGameSkippable": False,
+                          "miniGameFrame": {"showButton": False, "showTitle": False}, "miniGameReadVars": [], "miniGameWriteVars": [],
                           "miniGameNote": f"薄殼而已，內容在 {SITE}{it[1]}.html", "background": cur_cg, "voiceMode": "off",
                           "stage": {"actors": []}, "characterLayers": []})
                 first.setdefault(sc["id"], cid); tails = [(cid, None)]
@@ -166,13 +177,15 @@ def compile_project(scenes, A):
                     data["bgm"] = line["bgm"] = pend["bgm"]; data["bgmLoop"] = True; data["bgmVolume"] = 0.5
                 if pend["sfx"]:
                     data["sfxUrl"] = line["sfxUrl"] = pend["sfx"]
+                if pend["trans"]:
+                    data["transition"], data["transitionMs"] = "fade", pend["trans"]
                 if pend["set"]:
                     # 變數另開一張不帶文字的 setVariable 卡；帶文字的話 Larch 不套自訂對話框（字壓在圖上、工具列消失）
                     sid = cid + "s"
                     add(sid, {"type": "setVariable", "title": f"{sc['id']} {sc['title']}", "variableOps": pend["set"],
                               "background": cur_cg, "stage": {"actors": []}, "characterLayers": []})
                     first.setdefault(sc["id"], sid); tails = [(sid, None)]
-                pend = {"bgm": None, "sfx": None, "set": []}
+                pend = {"bgm": None, "sfx": None, "set": [], "trans": None}
                 add(cid, data); first.setdefault(sc["id"], cid)
                 # 條件邊在預設邊之前（播放器先判有條件的，第一條無條件的當預設）
                 tails = [(cid, None)]
