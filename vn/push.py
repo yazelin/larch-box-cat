@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 vn/project.json 推上《帶我一起走》Larch 專案（不發布）。照茶語 larch_push/push.py 的做法：
+"""把 vn/project_remote.json 推上《第一個上車的是我》Larch 專案（不發布）。照茶語 larch_push/push.py 的做法：
 1. 擋關：vn/project_remote.json（雲端網址版，vn/build.py --remote 產）不能還有本機路徑（local/）
 2. GET 專案（拿 ETag），保留雲端的 media 清單，換上本機的 settings、characters、variables、空白板，PUT 一次
 3. 逐張白板 PUT nodes/edges，回讀核對卡片數、連線數；對不上就停
