@@ -9,6 +9,10 @@ const shots = process.argv.find((a, i) => i > 2 && !a.startsWith('--'));
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+// 素材載不到也算失敗：記下 mp3／webp 的 4xx、5xx 與連線失敗，順便記下播到哪些音效
+const bad = [], heard = new Set();
+page.on('response', r => { const u = r.url(); if (/\.(mp3|webp)(\?|$)/.test(u)) { if (r.status() >= 400) bad.push(r.status() + ' ' + u); const m = u.match(/(sfx|bgm)-(\w+)\.mp3/); if (m) heard.add(m[1] + '-' + m[2]); } });
+page.on('requestfailed', r => { if (/\.(mp3|webp)(\?|$)/.test(r.url())) bad.push('失敗 ' + (r.failure()?.errorText || '') + ' ' + r.url()); });
 await page.goto(URL0); await page.waitForTimeout(6000);
 const pf = () => page.frames().find(f => f.url().includes('/play/')) || page.mainFrame();
 // 自訂標題與對話框在 srcdoc iframe 裡（vn/ui/），所以每個 frame 都要找
@@ -65,6 +69,8 @@ for (let step = 0; step < 3000; step++) {
 }
 const lines = log.filter(l => !l.startsWith('['));
 console.log(log.join('\n'));
+if (bad.length) { failed = (failed ? failed + '；' : '') + `素材載不到 ${bad.length} 個`; console.log(bad.join('\n')); }
+console.log(`載到的音檔 ${heard.size} 個：${[...heard].sort().join(' ')}`);
 if (failed) ended = false;
 console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? '走到片尾，按一次結束就回標題' : '卡住：' + last)}`);
 await browser.close();
