@@ -1,6 +1,6 @@
 # 開發日誌草稿：《第一個上車的是我》公開站
 
-狀態：已存成 Larch 草稿（未發布）；發布要亞澤看過說可以。
+狀態：2026-12-06 亞澤看過說可以，已發布。公開網址 https://larch.ink/@yaze/posts/第一個上車的是我-公開站
 
 - postId：post-6f28af6f-db10-4e72-80a4-91cee4da0037（2026-12-06 存草稿，status draft）
 - 編輯／預覽：https://larch.ink/write/post-6f28af6f-db10-4e72-80a4-91cee4da0037
