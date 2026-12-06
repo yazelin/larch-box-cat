@@ -138,10 +138,10 @@ def compile_project(scenes, A):
                           "narrationGradient": False, "stage": {"actors": []}, "characterLayers": []})
                 first.setdefault(sc["id"], cid); tails = [(cid, None)]
             elif k == "pause":
-                # 無字停頓頁：慢淡出切進來、配樂同時淡出、停 it[1] 毫秒自己往下（不能點掉），下一張卡慢淡入
+                # 無字停頓頁：淡出切進來（800ms 是上限：對話卡接無字場景卡時轉場 ≥1000ms，轉場中連點會卡在半暗的畫面，2026-12-06 本機實測）、配樂同時淡出、停 it[1] 毫秒自己往下（不能點掉），下一張卡慢淡入
                 seq += 1; cid = f"{sc['id']}-{seq:03d}"
                 add(cid, {"type": "scene", "title": f"{sc['id']} 停頓", "background": cur_cg, "narrationGradient": False,
-                          "transition": "fade", "transitionMs": 1500, "bgmAction": "fadeOut", "bgmFadeOutMs": 1500,
+                          "transition": "fade", "transitionMs": 800, "bgmAction": "fadeOut", "bgmFadeOutMs": 1500,
                           "autoAdvance": {"enabled": True, "mode": "delay", "delayMs": it[1], "uninterruptible": True},
                           "stage": {"actors": []}, "characterLayers": []})
                 first.setdefault(sc["id"], cid); tails = [(cid, None)]; pend["trans"] = 2000
