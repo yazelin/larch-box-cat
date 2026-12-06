@@ -251,7 +251,9 @@ def compile_project(scenes, A):
 
 
 def ui_part(name, A):
-    if name.endswith(".css") and A_CSS is not None: A = A_CSS
+    if A_CSS is not None:  # CSS 部位用到的圖，在每個部位都用同一個媒體庫網址：標題畫面先載過，第一個選項出現時已在快取，不會先閃出沒底圖的字
+        css_keys = {"ui/" + k for f in ("choices.css", "menu.css") for k in re.findall(r"\{\{ui:([a-z0-9_]+)\}\}", (V / "ui" / f).read_text(encoding="utf-8"))}
+        A = {k: (A_CSS[k] if name.endswith(".css") or k in css_keys else v) for k, v in A.items()}
     """vn/ui/ 的介面檔，{{ui:名字}} 換成 assets.json 的 ui/名字：本機路徑加 /files/（larch-preview 從 vn/ 供檔），雲端是媒體庫網址。"""
     def url(m):
         v = A.get("ui/" + m.group(1))
