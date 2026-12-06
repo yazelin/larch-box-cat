@@ -1,6 +1,6 @@
 /* larch-skill-part: choices */
 /* @larch-params { "ink": { "type": "color", "label": "字色", "default": "#3b2a1e" } } */
-/* 《帶我一起走》選項：照 review/ui/mock.html 選項草圖，圖畫紙卡片＋左邊一個蠟筆貓掌，浮在畫面中間偏上。部位 CSS 不能 @import，字型用專案的芫荽。{{ui:名字}} 由 vn/build.py 換成素材網址。 */
+/* 《第一個上車的是我》選項：照 review/ui/mock.html 選項草圖，圖畫紙卡片＋左邊一個蠟筆貓掌，浮在畫面中間偏上。部位 CSS 不能 @import，字型用專案的芫荽。{{ui:名字}} 由 vn/build.py 換成素材網址。 */
 :scope.vn2-choices-floating {
   left: 50% !important; right: auto !important; top: 44% !important; bottom: auto !important; translate: -50% -50% !important; transform: none !important;
   width: min(34.4vw, 92vw) !important; max-width: none !important; display: flex !important; flex-direction: column; align-items: stretch; gap: 1.4vw;
