@@ -1,4 +1,4 @@
-// 《帶我一起走》本機通關測試：從標題一路點到片尾。
+// 《第一個上車的是我》本機通關測試：從標題一路點到片尾。
 // 用法：PLAYWRIGHT_BROWSERS_PATH=/tmp/duel-playwright node vn/test/playthrough.mjs <預覽網址> --sniff|--shy [截圖資料夾]
 // --sniff：互動二全選「聞一下」；--shy：全選「縮回去」。記下每一句、每個選擇、每次換背景，走到回標題或卡住為止。
 import { chromium } from 'playwright';
@@ -31,17 +31,25 @@ const state = async () => {
   });
   return { line: parts.map(p => p.line).find(Boolean) || '', btns: parts.flatMap(p => p.btns), bg: parts.map(p => p.bg).find(Boolean) || '' };
 };
-const log = []; let endDone = false; let last = '', same = 0, ended = false, choices = 0, lastBg = '';
+const log = []; let endDone = false; let last = '', same = 0, ended = false, choices = 0, lastBg = '', failed = '', blackT = 0;
+const EXTRA = /套用結果並繼續|結束小遊戲|略過小遊戲/;  // 片尾按一次「結束」就要走，Larch 自己的第二顆鈕出現就算失敗
 for (let step = 0; step < 3000; step++) {
   const s = await state();
-  if (s.bg && s.bg !== lastBg) { log.push(`[背景 ${s.bg}]`); lastBg = s.bg; }
+  if (s.bg && s.bg !== lastBg) {
+    if (lastBg === 'end_black') log.push(`[黑畫面停了 ${((Date.now() - blackT) / 1000).toFixed(1)} 秒，期間一直點畫面]`);
+    if (s.bg === 'end_black') { blackT = Date.now(); if (shots) await page.screenshot({ path: `${shots}/${mode}-black.png` }); }
+    if (s.bg === 'end_meitan' && shots) { await page.waitForTimeout(2500); await page.screenshot({ path: `${shots}/${mode}-end_meitan.png` }); }
+    log.push(`[背景 ${s.bg}]`); lastBg = s.bg; }
+  if (s.line.endsWith('在她旁邊坐下來。') && shots && !fs.existsSync(`${shots}/${mode}-f8last.png`)) await page.screenshot({ path: `${shots}/${mode}-f8last.png` });
   if (s.btns.some(b => /^(開始(遊戲)?|再看一次)$/.test(b)) && log.length > 30) { ended = true; break; }
-  if (endDone && s.btns.some(b => /套用結果並繼續/.test(b))) { await clickText(/套用結果並繼續/); log.push('[按 套用結果並繼續（本機預覽器）]'); await page.waitForTimeout(3000); continue; }
+  if (endDone && s.btns.some(b => EXTRA.test(b))) { failed = '按了結束還出現第二顆鈕：' + s.btns.filter(b => EXTRA.test(b)).join('、'); if (shots) await page.screenshot({ path: `${shots}/${mode}-second-button.png` }); break; }
   if (!endDone && s.btns.includes('結束')) { endDone = true;  // 片尾 miniGame 卡（內嵌公開站片尾頁）：截圖、按結束送 larch:complete
     await page.waitForTimeout(7000); if (shots) await page.screenshot({ path: `${shots}/${mode}-endsite.png` });
     const fb = (await inFrames(() => { const e = document.getElementById('fb'); return e ? e.classList.contains('on') : null; })).find(x => x !== null);
     log.push(`[片尾內嵌頁 ${fb ? '退路（網站沒載入）' : '已載入'}]`);
-    await clickText(/^結束$/); log.push('[按 結束]'); await page.waitForTimeout(3000); continue;
+    if (s.btns.some(b => EXTRA.test(b))) log.push('[片尾頁上看得到 Larch 的鈕：' + s.btns.filter(b => EXTRA.test(b)).join('、') + ']');
+    await clickText(/^結束$/); log.push('[按 結束]'); await page.waitForTimeout(3000);
+    if (shots) await page.screenshot({ path: `${shots}/${mode}-after-end.png` }); continue;
   }
   const pick = (w) => s.btns.find(b => b.endsWith(w)) ? w : null;
   const want = pick('爬進紙箱') || pick('躲進箱子') || (mode === 'sniff' ? pick('聞一下') : pick('縮回去'));
@@ -57,6 +65,7 @@ for (let step = 0; step < 3000; step++) {
 }
 const lines = log.filter(l => !l.startsWith('['));
 console.log(log.join('\n'));
-console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${ended ? '走到片尾回標題' : '卡住：' + last}`);
+if (failed) ended = false;
+console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? '走到片尾，按一次結束就回標題' : '卡住：' + last)}`);
 await browser.close();
 process.exit(ended ? 0 : 1);
