@@ -1,19 +1,21 @@
-art/cg/
-*.png
 node_modules/
-site/dist/
-node_modules
+__pycache__/
 review/
-audio/raw/
-*.bak
-vn/local/
-art/test/*.png
+# 原始圖、候選圖、參考圖、試畫（都是大 PNG；遊戲與公開站用 art/web、art/ui/web 的 WebP）
+art/cg/
 art/cand/
+art/ref/
+art/test/
+art/ui/cut/
+art/ui/ui_*
+# 原始錄音與候選（Freesound 試聽檔、AI 配樂原檔；遊戲用 audio/out）
+audio/raw/
 audio/sfx_raw/
 audio/sfx_ctrl/
 audio/sfx_cand/
-__pycache__/
-# build 產物（vn/build.py、tools/cdn.py 乾跑會重產）
+# build 產物（vn/build.py、tools/cdn.py、site/build.py 會重產）
+vn/local/
 vn/project.json
 vn/project_remote.json
 vn/cdn.json
+site/dist/
