@@ -16,12 +16,16 @@ body { font-family: var(--larch-project-font, "Iansui"), "Iansui", serif; color:
   display: flex; align-items: center; justify-content: center; font-size: clamp(15px, 2.15vw, 30px); letter-spacing: .08em;
   background: url("{{ui:name}}") center / 100% 100% no-repeat; transform: rotate(-3deg); }
 html:not([data-has-speaker]) .name, .wrap.is-cat .name { visibility: hidden; }
-.panel { position: relative; min-height: 15.8vw; padding: .9vw 3.4vw .4vw;
-  border-style: solid; border-width: 5.5vw 7vw 4.7vw 7vw;
-  border-image: url("{{ui:panel}}") 145 185 120 185 / 5.5vw 7vw 4.7vw 7vw stretch; }
-/* 中間不用 border-image 的 fill（縮放時九格接縫會出現兩條細線），改墊一層紙色，四邊各伸進框裡 1vw 蓋住接縫 */
-.panel::before { content: ""; position: absolute; z-index: -1; inset: -1vw -1.2vw; background: #f9f9f9; }
-.panel { isolation: isolate; }
+.panel { --bt: 5.5vw; --bs: 7vw; --bb: 4.7vw; position: relative; min-height: 15.8vw; padding: .9vw 3.4vw .4vw;
+  border: solid transparent; border-width: var(--bt) var(--bs) var(--bb) var(--bs); isolation: isolate; }
+/* 中間不用 border-image 的 fill（縮放時九格接縫會出現細線），改墊一層紙色，只往外伸 .3vw 蓋接縫。
+   蠟筆框改畫在上層的 ::after：之前框畫在 .panel 自己身上，紙色層（負 z-index）會蓋在框上面，把上緣內圈線削平（12-06 亞澤試玩看到）。 */
+.panel::before { content: ""; position: absolute; z-index: 0; inset: -.3vw; background: #f9f9f9; }
+.panel::after { content: ""; position: absolute; z-index: 1; pointer-events: none;
+  top: calc(-1 * var(--bt)); bottom: calc(-1 * var(--bb)); left: calc(-1 * var(--bs)); right: calc(-1 * var(--bs));
+  border-style: solid; border-width: var(--bt) var(--bs) var(--bb) var(--bs);
+  border-image: url("{{ui:panel}}") 145 185 120 185 / var(--bt) var(--bs) var(--bb) var(--bs) stretch; }
+.panel > * { position: relative; z-index: 2; }
 .text { margin: 0; font-size: var(--larch-text-size, 22px); font-size: max(var(--larch-text-size, 22px), 2.5vw); line-height: 1.55; letter-spacing: .04em; }
 .next { position: absolute; right: 1.2vw; bottom: -1.6vw; border: 0; background: none; cursor: pointer;
   font: inherit; font-size: clamp(12px, 1.7vw, 22px); color: #c96b1c; animation: bob 2.2s ease-in-out infinite; }
@@ -38,7 +42,7 @@ html:not([data-has-speaker]) .name, .wrap.is-cat .name { visibility: hidden; }
 @media (max-aspect-ratio: 4/3) {
   .wrap { padding-top: 9vw; }
   .name { width: 26vw; height: 13vw; padding-top: 2.2vw; font-size: 4vw; }
-  .panel { border-width: 8vw 9vw 7vw 9vw; border-image-width: 8vw 9vw 7vw 9vw; min-height: 26vw; }
+  .panel { --bt: 8vw; --bs: 9vw; --bb: 7vw; min-height: 26vw; }
   .text { font-size: max(var(--larch-text-size, 18px), 4.2vw); }
   .tools button { width: 10vw; font-size: 2.4vw; } .tools img { width: 7.5vw; height: 7.5vw; }
 }
