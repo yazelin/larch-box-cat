@@ -82,5 +82,10 @@
  "local/cg/f_hide.webp": "ebaf336459507ae5178dc3f1141c67c556521821",
  "local/cg/f_lift.webp": "d8fa48613d3aa14d2e1b057fd929aef69328b03a",
  "local/cg/f_mybox.webp": "b24bce1edab4ad8326c891d08d97bb39fdfe29e5",
- "local/cg/f_newhome.webp": "cff1e6c840d82ab1994f987d59cb44a5112e88ab"
+ "local/cg/f_newhome.webp": "cff1e6c840d82ab1994f987d59cb44a5112e88ab",
+ "local/audio/bgm-bgm_new_in.mp3": "68f4321cd6028ac32e601e1bea1616c76d2f30c6",
+ "local/audio/sfx-thunder_new.mp3": "03d93ed1edde2d35e3cf8a84465f4950c4ec7894",
+ "local/audio/sfx-thunder_old.mp3": "b26a6110bbaa6a3552efa308c19c2d816216528e",
+ "local/audio/sfx-thunder_roll.mp3": "fffbfe9ba399c84ca0afa269192725ec529c695b",
+ "local/cg/end_black.webp": "9bb8be4b2d257201faa0c2417a9174e321af1e12"
 }
