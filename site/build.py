@@ -31,7 +31,7 @@ def sfx_section():
     rows = table_rows(lambda s: s.startswith("音效出處"), 5)
     if not rows: return "", 0
     t = "".join(f'<tr><th>{html.escape(c[0])}</th><td>{html.escape(c[1])}，{html.escape(c[2])}，{html.escape(c[3])}<br><a href="{c[4]}" target="_blank" rel="noopener">{html.escape(c[4])}</a></td></tr>' for c in rows)
-    return f'<div class="card"><h2>音效出處</h2><p class="small">貓叫、呼嚕和收容所的聲音都是真實錄音（Freesound，CC0 公眾領域），剪輯、調整音量與淡入淡出後使用。</p><table>{t}</table></div>', len(rows)
+    return f'<div class="card"><h2>音效出處</h2><p class="small">貓叫、呼嚕、收容所和打雷的聲音都是真實錄音（Freesound，CC0 公眾領域），剪輯、調整音量與淡入淡出後使用。</p><table>{t}</table></div>', len(rows)
 
 SRC_T, n_src = sources_table()
 SFX_T, n_sfx = sfx_section()
@@ -86,7 +86,7 @@ def scenes():
         cur["items"].append(("say", NAMES[m[1]], m[2]) if m else ("line", t))
     return out
 
-TOP = ('<div class="top"><b><a href="{r}index.html" style="color:inherit;text-decoration:none">帶我一起走</a></b><nav>'
+TOP = ('<div class="top"><b><a href="{r}index.html" style="color:inherit;text-decoration:none">第一個上車的是我</a></b><nav>'
        '<a href="{r}story/a.html">完整劇情</a><a href="{r}making.html">製作手記</a><a href="{r}sources.html">真實來源</a>'
        '<a href="{r}index.html#adopt">想幫忙的話</a><a href="{{{{PLAY_URL}}}}">到 Larch 玩</a></nav></div>')
 EXTRA = ("<style>.scene{margin:34px 0}.scene h3{font-size:19px;margin:0 0 6px;color:var(--brown)}.scene p{margin:4px 0}"
@@ -97,7 +97,7 @@ EXTRA = ("<style>.scene{margin:34px 0}.scene h3{font-size:19px;margin:0 0 6px;co
 
 def page(title, body, rel):
     return fill(f'<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-                f"<title>{html.escape(title)}｜帶我一起走</title>\n{STYLE}\n{EXTRA}\n</head>\n<body>\n{TOP.format(r=rel)}\n<main class=\"w\">{body}</main>\n{{{{FOOTER}}}}\n</body>\n</html>\n")
+                f"<title>{html.escape(title)}｜第一個上車的是我</title>\n{STYLE}\n{EXTRA}\n</head>\n<body>\n{TOP.format(r=rel)}\n<main class=\"w\">{body}</main>\n{{{{FOOTER}}}}\n</body>\n</html>\n")
 
 SC = scenes()
 for k, (slug, name, pre) in enumerate(ACTS):
