@@ -3,7 +3,7 @@
 頁面：index.html（作品介紹）、end.html（Larch 片尾卡內嵌的片尾頁）、story/*.html（完整劇情，照幕分頁）、making.html（製作手記）、sources.html（真實來源）。
 來源表從 docs/sources.md 取（「音效出處」段另成一張表）；圖用 art/web 的 WebP（已是 1280 寬 ≤200 KB），art/test 的試畫轉 1200 寬 WebP。
 產完擋內部主機、本機路徑、金鑰字樣。"""
-import argparse, html, os, re, shutil
+import argparse, html, json, os, re, shutil
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S, D = os.path.join(R, "site"), os.path.join(R, "site/dist")
@@ -37,8 +37,30 @@ SRC_T, n_src = sources_table()
 SFX_T, n_sfx = sfx_section()
 FOOTER = open(os.path.join(S, "_footer.html"), encoding="utf-8").read()
 
+# ---- 各縣市動物之家電話（site/data/shelters.json，tools/shelters.py 從農業部官方頁抓）----
+SHEL = json.load(open(os.path.join(S, "data/shelters.json"), encoding="utf-8"))
+def shelters_html():
+    by = {}
+    for r in SHEL["shelters"]: by.setdefault(r["county"], []).append(r)
+    cards = []
+    for county, rows in by.items():
+        items = []
+        for r in rows:
+            tels = "、".join(f'<a href="tel:{p["tel"]}">{html.escape(p["display"])}</a>' + (f'<span class="lab">（{html.escape(p["label"])}）</span>' if p.get("label") else "") for p in r["phones"])
+            addr = f'<br><span class="addr">{html.escape(r["address"])}</span>' if r["address"] else ""
+            items.append(f'<li><b>{html.escape(r["name"])}</b><br>{tels}{addr}</li>')
+        cards.append(f'<div class="county"><h3>{html.escape(county)}</h3><ul>{"".join(items)}</ul></div>')
+    miss = "、".join(SHEL["no_listing"])
+    y, m, d = SHEL["checked"].split("-")
+    note = (f'<p class="small">名單、地址和電話照<a href="{SHEL["source"]}" target="_blank" rel="noopener">農業部動物保護資訊網「公立動物收容所列表」</a>抄錄，'
+            f'{int(y)} 年 {int(m)} 月 {int(d)} 日查核，共 {len(SHEL["shelters"])} 處。' + (f'{miss}在這份名單上目前沒有列出收容所。' if miss else "") +
+            '電話和開放時間可能會變，出發前先打電話問。</p>')
+    return f'<div class="shelters">{"".join(cards)}</div>{note}'
+SHEL_T = shelters_html()
+HOTLINE = '<p class="hotline">看到被丟下的動物，打 <a href="tel:1959">1959</a> 動物保護專線</p>'
+
 def fill(src):
-    return (src.replace("{{SOURCES_TABLE}}", SRC_T).replace("{{SFX_SECTION}}", SFX_T).replace("{{FOOTER}}", FOOTER)
+    return (src.replace("{{SHELTERS}}", SHEL_T).replace("{{HOTLINE}}", HOTLINE).replace("{{SOURCES_TABLE}}", SRC_T).replace("{{SFX_SECTION}}", SFX_T).replace("{{FOOTER}}", FOOTER)
                .replace("{{PLAY_URL}}", args.play).replace("{{SITE_URL}}", args.site))
 
 def image(name):
@@ -57,6 +79,8 @@ def write(rel, text):
     p = os.path.join(D, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(text)
 
+os.makedirs(os.path.join(D, "data"), exist_ok=True)
+shutil.copyfile(os.path.join(S, "data/shelters.json"), os.path.join(D, "data/shelters.json"))
 for page in ("index", "end"):
     write(page + ".html", fill(open(os.path.join(S, page + ".src.html"), encoding="utf-8").read()))
 
@@ -87,7 +111,7 @@ def scenes():
     return out
 
 TOP = ('<div class="top"><b><a href="{r}index.html" style="color:inherit;text-decoration:none">第一個上車的是我</a></b><nav>'
-       '<a href="{r}story/a.html">完整劇情</a><a href="{r}making.html">製作手記</a><a href="{r}sources.html">真實來源</a>'
+       '<a href="{r}story/a.html">完整劇情</a><a href="{r}index.html#shelters">動物之家電話</a><a href="{r}making.html">製作手記</a><a href="{r}sources.html">真實來源</a>'
        '<a href="{r}index.html#adopt">想幫忙的話</a><a href="{{{{PLAY_URL}}}}">到 Larch 玩</a></nav></div>')
 EXTRA = ("<style>.scene{margin:34px 0}.scene h3{font-size:19px;margin:0 0 6px;color:var(--brown)}.scene p{margin:4px 0}"
          ".say b{color:var(--orange);font-weight:700}.choice{border:2px dashed var(--orange);border-radius:12px;padding:8px 14px;margin:12px 0}"
