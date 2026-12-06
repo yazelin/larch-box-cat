@@ -29,7 +29,7 @@ for i in $(seq 1 40); do
 done
 echo "Pages：$s"
 if [ $# -ge 1 ]; then
-  for i in $(seq 1 50); do  # GitHub Pages 頁面快取 max-age=600，最多等 12 分鐘多
+  for i in $(seq 1 80); do  # GitHub Pages 的 CDN 照 max-age=600 快取，各節點時間不一，最多等 20 分鐘
     curl -s "$SITE?nocache=$RANDOM" | grep -qF "$1" && { echo "首頁已有：$1"; exit 0; }; sleep 15
   done
   echo "首頁還找不到：$1"; exit 1
