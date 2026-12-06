@@ -11,7 +11,8 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 // 素材載不到也算失敗：記下 mp3／webp 的 4xx、5xx 與連線失敗，順便記下播到哪些音效
-const bad = [], heard = new Set(), hosts = {}, other = new Set();
+const bad = [], heard = new Set(), hosts = {}, other = new Set(), fetchedAt = {};
+page.on('requestfinished', r => { fetchedAt[r.url()] = Date.now(); });  // 每個網址最後一次從網路抓完的時間（跨 frame；快取命中不會有請求）
 page.on('response', r => { const u = r.url(); if (/\.(mp3|webp)(\?|$)/.test(u)) { const h = new URL(u).host; hosts[h] = (hosts[h] || 0) + 1; if (h !== 'cdn.jsdelivr.net') other.add(u.split('?')[0]); if (r.status() >= 400) bad.push(r.status() + ' ' + u); const m = u.match(/(sfx|bgm)-(\w+)\.mp3/); if (m) heard.add(m[1] + '-' + m[2]); } });
 const aborted = []; let logRef = null;  // 瀏覽器自己取消的串流請求（例如停掉配樂）不算載不到，但記下發生在紀錄第幾行之後
 page.on('requestfailed', r => { if (!/\.(mp3|webp)(\?|$)/.test(r.url())) return; const e = r.failure()?.errorText || '';
@@ -72,17 +73,22 @@ for (let step = 0; step < 3000; step++) {
   const pick = (w) => s.btns.find(b => b.endsWith(w)) ? w : null;
   const want = pick('爬進紙箱') || pick('躲進箱子') || (mode === 'sniff' ? pick('聞一下') : pick('縮回去'));
   if (want) {
+    const seenAt = Date.now();
     if (shots && choices < 9) await page.screenshot({ path: `${shots}/${mode}-choice${choices}.png` });
     // 選項鈕要有蠟筆紙條底圖：讀 computed background-image，實際載一次，naturalWidth>0 才算
-    const bgs = (await inFrames(async () => { const out = [];
+    const bgs = (await inFrames(async (seenAt) => { const out = [];
       for (const b of document.querySelectorAll('[data-larch-ui="choice"]')) { if (!b.getClientRects().length) continue;
         const bi = getComputedStyle(b).backgroundImage, u = (bi.match(/url\("?([^")]+)"?\)/) || [])[1];
-        const w = u ? await new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth); im.onerror = () => r(0); im.src = u; setTimeout(() => r(0), 15000); }) : 0;
-        out.push({ text: b.textContent.trim(), bg: bi.slice(0, 120), w }); }
-      return out; })).flat();
+                const w = u ? await new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth); im.onerror = () => r(0); im.src = u; setTimeout(() => r(0), 15000); }) : 0;
+        out.push({ text: b.textContent.trim(), bg: bi.slice(0, 120), u, w }); }
+      return out; }, seenAt)).flat();
+    for (const x of bgs) x.late = x.u && fetchedAt[x.u] ? fetchedAt[x.u] - seenAt : null;  // null＝這次遊玩沒從網路抓過（快取）
     const nobg = bgs.filter(x => !x.w);
-    log.push(`[選項底圖 ${bgs.length} 顆：${bgs.map(x => `${x.text}=${x.w ? x.w + 'px ' + new URL(x.bg.match(/url\("?([^")]+)/)[1]).host : '沒有（' + x.bg + '）'}`).join('、')}]`);
+    log.push(`[選項底圖 ${bgs.length} 顆：${bgs.map(x => `${x.text}=${x.w ? x.w + 'px ' + (x.late == null ? '快取 ' : `網路（選項出現 ${x.late}ms 時抓完）`) + new URL(x.bg.match(/url\("?([^")]+)/)[1]).host : '沒有（' + x.bg + '）'}`).join('、')}]`);
     if (!bgs.length || nobg.length) { failed = `選項鈕沒有底圖：${bgs.length ? nobg.map(x => x.text).join('、') : '找不到選項鈕'}`; break; }
+    // 選項出現時底圖要已經在快取裡（標題畫面先載過同一個網址）；選項出現前 1.5 秒內才從網路抓完，表示玩家會先看到沒有紙條的字
+    const slow = bgs.filter(x => x.late != null && x.late > -1500);
+    if (slow.length) { failed = `選項出現時底圖才在抓：${slow.map(x => x.text + ' ' + x.late + 'ms').join('、')}`; break; }
     if (firstOnly) { ended = true; log.push('[--first-choice：第一個選項頁驗完就停]'); break; }
     await clickText(new RegExp(want + '$')); log.push(`[選 ${want}]`); choices++; await page.waitForTimeout(1200); last = ''; continue;
   }
