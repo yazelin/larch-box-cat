@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 vn/assets.json 用到的本機檔案（local/…）上傳到《帶我一起走》Larch 專案，網址記在 vn/media.json（鍵＝assets.json 的本機路徑）。
+"""把 vn/assets.json 用到的本機檔案（local/…）上傳到《第一個上車的是我》Larch 專案，網址記在 vn/media.json（鍵＝assets.json 的本機路徑）。
 擋關：圖不是 WebP 或超過 250 KB 就整批不上傳。冪等：內容沒變（sha1 相同）就跳過。429 從 30 秒起加倍等待；每次成功停 5 秒。金鑰 ~/.config/larch/key，只在記憶體裡。
 用法：python3 vn/upload.py && python3 vn/build.py --remote && python3 vn/push.py"""
 import base64, hashlib, json, mimetypes, os, time, urllib.request, urllib.error
