@@ -25,6 +25,17 @@ td,th{border-bottom:1px dashed var(--line);padding:7px 4px;vertical-align:top;te
 th{white-space:nowrap;padding-right:10px}
 .more{display:inline-block;margin-top:6px;padding:8px 22px;border:3px solid var(--orange);border-radius:26px;text-decoration:none;font-weight:700;color:var(--ink);background:#fff}
 .small{color:var(--muted);font-size:.85em}
+.hotline{font-size:clamp(20px,2.8vw,30px);font-weight:700;margin:12px 0 4px;text-align:center}
+.hotline a{color:var(--orange);text-decoration:none;font-size:1.25em;letter-spacing:.06em}
+details{margin:12px 0 0;border:2px dashed var(--line);border-radius:10px;background:#fff;padding:6px 12px}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+.shelters{columns:3 220px;column-gap:18px;margin:6px 0}
+.county{break-inside:avoid;padding:0 0 6px}
+.county h3{margin:8px 0 0;font-size:1em;color:var(--brown)}
+.county ul{list-style:none;margin:0;padding:0}
+.county li{margin:4px 0;font-size:.88em;line-height:1.6}
+.county li a{font-weight:700;white-space:nowrap}
+.county .addr,.county .lab{color:var(--muted);font-size:.9em}
 @media (max-height:520px){.ded img{width:auto;max-width:100%;max-height:58vh}}
 </style>
 </head>
@@ -45,10 +56,11 @@ th{white-space:nowrap;padding-right:10px}
     <h2>如果你想幫忙</h2>
     <ul>
       <li><b>想養一隻</b>：到各地的動物之家看看。農業部動物保護資訊網查得到各縣市收容所和待認養的動物：<a href="https://animal.moa.gov.tw/Frontend/AdoptSearch/AdoptInfo" target="_blank" rel="noopener">animal.moa.gov.tw</a>。在動物之家認養，會幫忙植晶片、辦寵物登記、絕育、打疫苗（<a href="https://www.tcapo.gov.taipei/cp.aspx?n=191BFCF7B68FA59A" target="_blank" rel="noopener">台北市動保處認養須知</a>）。</li>
-      <li><b>想捐物資</b>：先打電話問附近的動物之家現在缺什麼，再捐。以臺北市為例，收新品、沒拆封的飼料、罐頭和用品，食物要有兩個月以上的保存期限（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429" target="_blank" rel="noopener">受理捐贈物處理原則</a>）。</li>
+      <li><b>想捐物資</b>：先打電話問附近的動物之家現在缺什麼，再捐（各縣市電話在下面）。以臺北市為例，收新品、沒拆封的飼料、罐頭和用品，食物要有兩個月以上的保存期限（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429" target="_blank" rel="noopener">受理捐贈物處理原則</a>）。</li>
       <li><b>要搬家</b>：帶牠一起走。用硬式外出籠，把牠熟悉的紙箱或墊子一起放進去。到新家先給牠一個小房間、一個可以躲的箱子，慢慢來。真的沒辦法再養，向各縣市動保處辦理不擬續養，不要把牠留下。</li>
-      <li><b>看到被丟下的動物</b>：打 <b>1959</b> 動物保護專線。</li>
     </ul>
+    {{HOTLINE}}
+    <details><summary>各縣市動物之家電話（點開）</summary>{{SHELTERS}}</details>
   </div>
 
   <div class="card">
