@@ -22,6 +22,15 @@
 | 捐物資的規定（臺北市為例） | 〈臺北市動物保護處受理捐贈物處理原則〉：捐贈物以新品未拆封之飼料、罐頭或動物用品為原則，食糧需有兩個月保存期限以上；捐贈人填「受理捐贈物表」並附身分證明。 | https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429 | 2026-12-06 |
 | 指定用途捐款（臺北市為例） | 〈臺北市動物保護處指定用途捐款收支管理運用要點〉：接受指定用途捐款（收容設施改善、收容動物照顧與認養、受傷受虐動物醫療等），不得任意變更用途，定期公告捐款者名單、金額與運用成果。 | https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL092792 | 2026-12-06 |
 
+## 動物之家電話（2026-12-06 從農業部官方頁抄錄）
+
+公開站「找你附近的動物之家」與片尾頁的電話清單，資料在 `site/data/shelters.json`，由 `tools/shelters.py` 直接讀農業部動物保護資訊網產生，不用第三方網站：
+
+- 列表：https://animal.moa.gov.tw/Frontend/PublicShelter （公立動物收容所列表）
+- 每一筆的名稱、地址、電話取自它自己的詳細頁，例如 https://animal.moa.gov.tw/Frontend/PublicShelter/Detail/PS00000001 （臺北市動物之家），網址記在 JSON 的 source 欄。
+- 2026-12-06 查核：32 處，全部有公開電話。雲林縣在列表上寫「無」，沒有列出收容所。彰化縣那一筆官方頁的地址只給座標，網站上不放地址。屏東縣兩處官方頁的電話相同（08-7221090），照抄。
+- 動物保護專線 1959，出處見上表「全國認養查詢、動保專線」。
+
 ## 音效出處（2026-12-06 從 Freesound 下載，只收授權欄寫 CC0 的錄音）
 
 貓叫、呼嚕、收容所、打雷、腳步、敲門、心跳的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯見 tools/sfx_make.py，響度標準與最後輸出見 tools/sfx_final.py。
