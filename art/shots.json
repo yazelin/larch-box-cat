@@ -519,6 +519,11 @@
     "art/cg/d_name.png"
    ],
    "prompt": "A new, different home: a sunny empty room with a big window, many taped-shut moving boxes stacked against the wall. By the window, sunlight falls on her own cardboard box: a brown open cardboard box with red crayon wobbly scribbles and a small red heart drawn on its side, exactly like the box in the third reference image, open, the only open box in the room. The orange tabby cat has just stepped out of it onto the new wooden floor and looks back at her box. A person sits on the floor nearby opening a second box with their hands; we see legs in blue jeans and hands in yellow sleeves. Warm, calm, safe. Every sleeve in this picture is bright sunflower yellow (the new owner's yellow sweater), and the trousers are blue jeans; this person is the new owner. Composition: the box is drawn fairly large and placed high in the picture; the side of the box with the red scribbles and the heart sits between 25 and 60 percent of the picture height, fully visible. The bottom third of the picture is plain floor only, nothing important there."
+  },
+  {
+   "id": "end_black",
+   "refs": [],
+   "prompt": "This picture contains no scene and no subject at all: it is a close, flat, straight-on scan of a single sheet of white drawing paper that a child has completely scribbled over with a black wax crayon, edge to edge, as if blacking out the page. Many overlapping back-and-forth crayon strokes in slightly different directions, waxy texture with faint shine, the bumpy paper grain showing through the black, and a few thin uneven slivers of white paper peeking through between strokes and along the edges. About nine tenths of the sheet is black. The whole sheet is one even field of black crayon scribbles, like a night with nothing in it. (Ignore the instructions about references, people and the cat for this picture.)"
   }
  ]
 }
