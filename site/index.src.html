@@ -42,10 +42,20 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
 .footer-icons a{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .footer-icons a:hover{color:var(--orange)}
 .footer-icons svg{width:18px;height:18px;fill:currentColor}
+.hotline{font-size:clamp(22px,3.4vw,30px);font-weight:700;margin:18px 0;padding:12px 18px;border:3px solid var(--orange);border-radius:14px;background:#fff;text-align:center}
+.hotline a{color:var(--orange);text-decoration:none;font-size:1.25em;letter-spacing:.06em}
+.shelters{columns:3 250px;column-gap:14px;margin:14px 0}
+.county{background:#fff;border:2px dashed var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;break-inside:avoid}
+@media(max-width:640px){table th{display:block;white-space:normal;border:0;padding-bottom:0}table td{display:block}}
+.county h3{margin:0 0 4px;font-size:18px;color:var(--brown)}
+.county ul{list-style:none;margin:0;padding:0}
+.county li{margin:8px 0;font-size:15px;line-height:1.7}
+.county li a{font-weight:700;font-size:17px;white-space:nowrap}
+.county .addr,.county .lab,.small{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="top"><b>第一個上車的是我</b><nav><a href="#why">為什麼做</a><a href="#play">五個互動</a><a href="story/a.html">完整劇情</a><a href="making.html">製作手記</a><a href="sources.html">真實來源</a><a href="#adopt">想幫忙的話</a></nav></div>
+<div class="top"><b>第一個上車的是我</b><nav><a href="#why">為什麼做</a><a href="#shelters">動物之家電話</a><a href="#play">五個互動</a><a href="story/a.html">完整劇情</a><a href="making.html">製作手記</a><a href="sources.html">真實來源</a><a href="#adopt">想幫忙的話</a></nav></div>
 
 <header class="hero w">
   <img src="img/title.webp" alt="一個紙箱，裡面露出一隻橘貓的耳朵和眼睛">
@@ -61,6 +71,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
   <p>對貓來說，搬家常常是被留下的那一天。所以我想講兩次搬家：一次她被留下，一次她被帶走。最後一段是到新家的第一個星期，她怎麼從紙箱裡慢慢走出來。故事要改編自真實新聞，最後讓玩家知道，想養貓可以去哪裡找。</p>
   <p>試玩第一版之後，我把故事整個重寫。舊家多了一個七歲的女孩小芽，打雷的晚上會躲到桌子底下抱著貓；也多了一隻老黑貓煤炭，一起被留下。小芽搬走前，偷偷把一張紙條藏在紙箱的毛巾底下，用注音寫著貓怕打雷。那張紙條跟著貓到了收容所、到了新家，最後新主人在紙條下面回寫了一行字。</p>
   <p>我希望玩完的人，會想打一通電話，問問附近的動物之家缺什麼。</p>
+  <a class="play" href="#shelters">找你附近的動物之家電話</a>
 </section>
 
 <section id="news" class="w">
@@ -106,10 +117,18 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;ali
   <h2>如果你想幫忙</h2>
   <p>全國各地的公立動物之家都有在等家的貓和狗。農業部的「動物保護資訊網」可以查各縣市收容所和待認養的動物：<a href="https://animal.moa.gov.tw/Frontend/AdoptSearch/AdoptInfo">animal.moa.gov.tw</a></p>
   <p>以台北為例，在動物之家認養，會幫忙植入晶片、辦寵物登記、絕育、打疫苗，也有終身的行為問題諮詢（<a href="https://www.tcapo.gov.taipei/cp.aspx?n=191BFCF7B68FA59A">台北市動保處認養須知</a>）。貓從 2025 年起也要植晶片、辦寵物登記（有一年緩衝期）。</p>
-  <p>看到被丟下的動物，可以打 <b>1959</b> 動物保護專線。搬家時如果真的沒辦法再養，可以向各縣市動保處辦理不擬續養，讓牠有機會找到新家，不要把牠留下。</p>
+  {{HOTLINE}}
+  <p>搬家時如果真的沒辦法再養，可以向各縣市動保處辦理不擬續養，讓牠有機會找到新家，不要把牠留下。</p>
   <p>帶新家人回家，請用硬式外出籠，可以把牠熟悉的墊子或紙箱一起放進去。新來的貓會躲起來，這是正常的。給牠一個小房間、一個可以躲的箱子，不要硬把牠拉出來，慢慢來。</p>
-  <p><b>想捐物資或捐款</b>：先打電話問附近的動物之家現在缺什麼。以臺北市為例，動保處收的是新品、沒拆封的飼料、罐頭和動物用品，食物要有兩個月以上的保存期限，要填一張捐贈表（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429">受理捐贈物處理原則</a>）；也可以指定用途捐款，例如收容動物的照顧和醫療，動保處會定期公告捐款和用途（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL092792">指定用途捐款要點</a>）。</p>
+  <p><b>想捐物資或捐款</b>：先打電話問附近的動物之家現在缺什麼（<a href="#shelters">各縣市動物之家電話</a>）。以臺北市為例，動保處收的是新品、沒拆封的飼料、罐頭和動物用品，食物要有兩個月以上的保存期限，要填一張捐贈表（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL101429">受理捐贈物處理原則</a>）；也可以指定用途捐款，例如收容動物的照顧和醫療，動保處會定期公告捐款和用途（<a href="https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL092792">指定用途捐款要點</a>）。</p>
   <p>2025 年，全國公立收容所收容了 27,438 隻狗和貓，其中 2,294 隻在收容所裡死去（<a href="https://animal.moa.gov.tw/public/upload/Know_ListFile/260121055431440333URRJP.pdf">農業部 114 年度統計表</a>）。</p>
+</section>
+
+<section id="shelters" class="w">
+  <h2>找你附近的動物之家</h2>
+  <p>想問現在缺什麼、想去看看在等家的貓和狗，可以直接打電話。手機上點電話號碼就能撥。</p>
+  {{HOTLINE}}
+  {{SHELTERS}}
 </section>
 
 {{FOOTER}}
