@@ -181,7 +181,8 @@ def compile_project(scenes, A):
                 data = {"type": "dialogue", "title": f"{sc['id']} {sc['title']}", **{x: y for x, y in line.items() if x != "id"},
                         "dialogueLines": [line], "characterLayers": [], "source": {"file": "script/script.md", "line": ln}}
                 if pend["bgm"]:
-                    data["bgm"] = line["bgm"] = pend["bgm"]; data["bgmLoop"] = True; data["bgmVolume"] = 0.5
+                    # 不設 bgmVolume／sfxVolume：音量只靠音檔（tools/sfx_final.py 的響度標準照 Larch 預設播放音量算），12-06 亞澤
+                    data["bgm"] = line["bgm"] = pend["bgm"]; data["bgmLoop"] = True
                 if pend["sfx"]:
                     data["sfxUrl"] = line["sfxUrl"] = pend["sfx"]
                 if pend["trans"]:
@@ -227,7 +228,7 @@ def compile_project(scenes, A):
     board = {"id": "board-main", "kind": "story", "mode": "story", "name": TITLE, "nodes": nodes, "edges": edges}
     cover = A.get("cg/title", "")
     settings = {"titleScreenEnabled": True, "titleCoverImage": cover, "projectThumbnail": cover,
-                "titleScreen": {"bgm": A.get("bgm/bgm_home", ""), "bgmVolume": 0.45, "layers": [
+                "titleScreen": {"bgm": A.get("bgm/bgm_title", ""), "layers": [
                     {"id": "name", "kind": "text", "role": "title", "text": TITLE, "x": 50, "y": 20, "size": 7, "width": 80},
                     {"id": "action-start", "kind": "button", "action": "start", "text": "開始", "icon": True, "x": 50, "y": 80, "size": 1.25, "width": 19},
                     {"id": "action-continue", "kind": "button", "action": "continue", "text": "繼續", "icon": True, "x": 50, "y": 89, "size": 1.25, "width": 19}]},
