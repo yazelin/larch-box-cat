@@ -31,7 +31,7 @@ def sfx_section():
     rows = table_rows(lambda s: s.startswith("音效出處"), 5)
     if not rows: return "", 0
     t = "".join(f'<tr><th>{html.escape(c[0])}</th><td>{html.escape(c[1])}，{html.escape(c[2])}，{html.escape(c[3])}<br><a href="{c[4]}" target="_blank" rel="noopener">{html.escape(c[4])}</a></td></tr>' for c in rows)
-    return f'<div class="card"><h2>音效出處</h2><p class="small">貓叫、呼嚕、收容所和打雷的聲音都是真實錄音（Freesound，CC0 公眾領域），剪輯、調整音量與淡入淡出後使用。</p><table>{t}</table></div>', len(rows)
+    return f'<div class="card"><h2>音效出處</h2><p class="small">貓叫、呼嚕、收容所、打雷、腳步、敲門和心跳的聲音都是真實錄音（Freesound，CC0 公眾領域），剪輯、調整音量與淡入淡出後使用。</p><table>{t}</table></div>', len(rows)
 
 SRC_T, n_src = sources_table()
 SFX_T, n_sfx = sfx_section()
