@@ -24,7 +24,7 @@
 
 ## 音效出處（2026-12-06 從 Freesound 下載，只收授權欄寫 CC0 的錄音）
 
-貓叫、呼嚕、收容所的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯與響度處理見 tools/sfx_make.py。打雷、腳步、敲門、心跳用 Larch 內建音效。
+貓叫、呼嚕、收容所、打雷的聲音都是真實錄音，沒有用生成。下載的是 Freesound 的試聽檔（preview-hq-mp3），放在 audio/sfx_raw/（不進版本庫），剪輯與響度處理見 tools/sfx_make.py。腳步、敲門、心跳用 Larch 內建音效。
 
 | 用在哪裡 | 聲音 | 作者 | 授權 | 網址 |
 |---|---|---|---|---|
@@ -35,6 +35,9 @@
 | 收容所的聲音：鐵門關上（C 收容所） | 〈Closing large metal door-003〉，混在第 3 秒 | AudioPapkin | CC0 1.0 公眾領域 | https://freesound.org/people/AudioPapkin/sounds/814881/ |
 | 第三次聞一下，好久沒有的呼嚕（C 收容所） | 〈MISC_Int_Cat_Purring_002.wav〉，剪 6 秒 | conleec | CC0 1.0 公眾領域 | https://freesound.org/people/conleec/sounds/149487/ |
 | 煤炭不見了，一直叫到沒有聲音（C 收容所） | 〈Tom cat meow.wav〉，取五聲，逐聲調小、逐聲收掉高頻，做出越叫越啞 | tosha73 | CC0 1.0 公眾領域 | https://freesound.org/people/tosha73/sounds/506723/ |
+| 舊家打雷的晚上，小芽抱著我（A 舊家） | 〈Thunderclap〉，從主雷前 0.15 秒起剪 6 秒，最後 2 秒淡出 | Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/Fission9/sounds/534023/ |
+| 新家打雷那一聲（E 新家） | 〈Thunder big crack explosive close ms 77mel 190903.flac〉，從主雷前 0.15 秒起剪 6 秒，最後 2 秒淡出 | TRP | CC0 1.0 公眾領域 | https://freesound.org/people/TRP/sounds/574412/ |
+| 「雷又響了」「雷一直響」的遠雷（A 舊家、E 新家） | 〈Distant Thunder 3〉，剪 7 秒，調小聲，最後 2 秒淡出 | Fission9 | CC0 1.0 公眾領域 | https://freesound.org/people/Fission9/sounds/581124/ |
 | 被叫「豆花」時回應一聲（E 新家） | 〈female cat short meoow〉，整段 0.7 秒 | Lupsi | CC0 1.0 公眾領域 | https://freesound.org/people/Lupsi/sounds/448018/ |
 | 新家半夜，睡在腳邊的輕呼嚕（E 新家） | 〈MISC_Int_Cat_Purring_002.wav〉，剪另一段 6 秒，調小聲 | conleec | CC0 1.0 公眾領域 | https://freesound.org/people/conleec/sounds/149487/ |
 
