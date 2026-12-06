@@ -26,8 +26,8 @@ const state = async () => {
     const n = (vis(sp) && getComputedStyle(sp).visibility !== 'hidden' ? sp.textContent : '') || document.querySelector('.vn2-nameplate b')?.textContent || '';
     const x = (vis(tx) ? tx.textContent : '') || document.querySelector('.vn2-text')?.textContent || '';
     const btns = [...document.querySelectorAll('button')].filter(b => vis(b) && !b.hidden).map(b => b.textContent.replace(/\s/g, '')).filter(Boolean);
-    const bg = [...document.querySelectorAll('img,[style*="background-image"]')].map(e => e.src || e.style.backgroundImage).find(s => /\/cg\//.test(s || '')) || '';
-    return { line: x ? (n ? n.trim() + '：' : '') + x.trim() : '', btns, bg: (bg.match(/cg\/([\w]+)\./) || [])[1] || '' };
+    const bg = [...document.querySelectorAll('img,[style*="background-image"]')].map(e => e.src || e.style.backgroundImage).find(s => /(\/cg\/|\d_(?!ic_)[a-z]\w*\.webp)/.test(s || '')) || '';  // 本機 local/cg/<id>.webp；雲端 …/<數字>_<id>.webp
+    return { line: x ? (n ? n.trim() + '：' : '') + x.trim() : '', btns, bg: (bg.match(/(?:cg\/|\d_)([a-z]\w*)\.webp/) || [])[1] || '' };
   });
   return { line: parts.map(p => p.line).find(Boolean) || '', btns: parts.flatMap(p => p.btns), bg: parts.map(p => p.bg).find(Boolean) || '' };
 };
@@ -57,7 +57,7 @@ for (let step = 0; step < 3000; step++) {
     if (shots && choices < 9) await page.screenshot({ path: `${shots}/${mode}-choice${choices}.png` });
     await clickText(new RegExp(want + '$')); log.push(`[選 ${want}]`); choices++; await page.waitForTimeout(1200); last = ''; continue;
   }
-  if (s.line !== last) { if (s.line) log.push(s.line); last = s.line; same = 0; } else if (++same > 25) break;
+  if (s.line !== last) { if (s.line) log.push(s.line); last = s.line; same = 0; } else if (++same > 60) { if (shots) await page.screenshot({ path: `${shots}/${mode}-stuck.png` }); log.push(`[卡住時的按鈕：${s.btns.join('|')}　背景：${s.bg}]`); break; }
   const adv = (await inFrames(() => { const b = document.querySelector('[data-larch-action="advance"]'); if (b && b.getClientRects().length) { b.click(); return true; } return false; })).some(Boolean);
   if (!adv && !s.line) { await page.mouse.click(640, 360); log.push('[只看圖的頁：點畫面]'); await page.waitForTimeout(800); }  // 有字的 CG 先給一頁沒有對話框的看圖頁
   else if (!adv) await pf().evaluate(() => document.querySelector('.vn2-box')?.click()).catch(() => {});
