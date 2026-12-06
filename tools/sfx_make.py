@@ -49,6 +49,22 @@ def cry(name, i, cuts):
     ff(["-i", tmp, "-af", "loudnorm=I=-20:TP=-2:LRA=11", "-b:a", "128k", out])
     for p in parts + [lst, tmp]: os.remove(p)
 
+def thunder(name, i, ss, t, mode):
+    """打雷：從主雷起音前 0.15 秒開始，淡入 0.05 秒（不爆音）、最後 2 秒淡出（殘響自然收掉，不硬切）。
+    近雷 -18 LUFS、遠處滾雷 -27 LUFS；高通 30 Hz 只去直流與風切，雷的低頻滾動保留。"""
+    out = os.path.join(OUT, name + ".mp3"); tmp = out + ".wav"
+    ff(["-ss", f"{ss:.2f}", "-t", str(t), "-i", src(i), "-ac", "1", "-ar", "44100",
+        "-af", f"highpass=f=30,afade=t=in:d=0.05,afade=t=out:st={t - 2:.2f}:d=2", tmp])
+    I, TP = (-18, -1.5) if mode == "near" else (-27, -6)
+    ff(["-i", tmp, "-af", f"loudnorm=I={I}:TP={TP}:LRA=14", "-ar", "44100", "-ac", "1", "-b:a", "160k", out]); os.remove(tmp)
+
+# 打雷候選：(來源 id, 起點秒＝主雷起音前 0.15 秒, 長度秒, 近/遠)，起點由 tools/sfx_measure.py 量的主雷時間與起音推回
+THUNDER = {
+    "thunder_old": {"a": ("760215", 0.65, 6, "near"), "b": ("534023", 0.65, 6, "near"), "c": ("717907", 0.40, 6, "near"), "d": ("574416", 2.65, 6, "near")},
+    "thunder_new": {"a": ("574412", 2.10, 6, "near"), "b": ("505113", 0.55, 6, "near"), "c": ("732989", 0.80, 6, "near"), "d": ("717907", 0.40, 6, "near")},
+    "thunder_roll": {"a": ("581124", 0.30, 7, "far"), "b": ("350505", 3.20, 7, "far"), "c": ("581122", 21.70, 7, "far")},
+}
+
 def shelter(name, dogs, dogs_ss, dogs_db):
     """收容所環境：遠處狗叫（低通、小聲）＋沖水＋第 3 秒一聲鐵門，8 秒，頭尾淡入淡出。"""
     out = os.path.join(OUT, name + ".mp3")
@@ -58,6 +74,11 @@ def shelter(name, dogs, dogs_ss, dogs_db):
         "[2]aformat=channel_layouts=mono,volume=-9dB,adelay=3000[g];[d][w][g]amix=inputs=3:normalize=0,highpass=f=80,"
         "afade=t=in:d=1,afade=t=out:st=6:d=2,loudnorm=I=-22:TP=-3:LRA=11[o]",
         "-map", "[o]", "-t", "8", "-ar", "44100", "-ac", "1", "-b:a", "128k", out])
+
+if "--thunder" in __import__("sys").argv:
+    for use, cs in THUNDER.items():
+        for v, (i, ss, t, mode) in cs.items(): thunder(f"{use}_{v}", i, ss, t, mode); print(use, v)
+    raise SystemExit
 
 if __name__ == "__main__":
     for use, vs in CANDS.items():
