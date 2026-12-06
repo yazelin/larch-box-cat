@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""《帶我一起走》素材的 jsDelivr 網址（照 ~/larch-chayu/tools/assets.py 的做法）。預設只乾跑，不打 tag、不推。
+"""《第一個上車的是我》素材的 jsDelivr 網址（照 ~/larch-chayu/tools/assets.py 的做法）。預設只乾跑，不打 tag、不推。
 
   python3 tools/cdn.py                 乾跑：分組、算每組的 git tree 雜湊與 tag 名，寫 vn/cdn.json（素材本機路徑 → jsDelivr 網址）
   python3 tools/cdn.py --publish       公開 repo 建好、亞澤點頭後才用：每組建一個孤兒 commit＋tag、推到 origin、warm() 每個網址都 200 才算完成
