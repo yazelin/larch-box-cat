@@ -82,5 +82,10 @@
  "local/cg/f_hide.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796503714599_f_hide.webp",
  "local/cg/f_lift.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796516964232_f_lift.webp",
  "local/cg/f_mybox.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796516971518_f_mybox.webp",
- "local/cg/f_newhome.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796503737159_f_newhome.webp"
+ "local/cg/f_newhome.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796503737159_f_newhome.webp",
+ "local/audio/bgm-bgm_new_in.mp3": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796522105453_bgm-bgm_new_in.mp3",
+ "local/audio/sfx-thunder_new.mp3": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796522112826_sfx-thunder_new.mp3",
+ "local/audio/sfx-thunder_old.mp3": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796522120055_sfx-thunder_old.mp3",
+ "local/audio/sfx-thunder_roll.mp3": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796522127047_sfx-thunder_roll.mp3",
+ "local/cg/end_black.webp": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796522133908_end_black.webp"
 }
