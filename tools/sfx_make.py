@@ -19,7 +19,9 @@ CANDS = {
     "purr_soft": {"a": ("509524", 1.5, 6.0, .8, 2.0, "soft"), "b": ("364893", 0.0, 6.0, .8, 2.0, "soft"), "c": ("220949", 20.0, 6.0, .8, 2.0, "soft"),
                   "d": ("424355", 30.0, 6.0, .8, 2.0, "soft"), "e": ("149487", 30.0, 6.0, .8, 2.0, "soft"), "f": ("543899", 10.0, 6.0, .8, 2.0, "soft")},
 }
-LOUD = {"loud": "loudnorm=I=-20:TP=-2:LRA=11", "soft": "loudnorm=I=-26:TP=-6:LRA=11"}
+LOUD = {"loud": "loudnorm=I=-20:TP=-2:LRA=11", "soft": "loudnorm=I=-26:TP=-6:LRA=11",
+        # 呼嚕能量在低頻，同樣 LUFS 聽起來比貓叫小：第三次聞 -16、結尾睡著的輕呼嚕 -18（12-06 亞澤試玩說太小）
+        "purr": "loudnorm=I=-16:TP=-1.5:LRA=11", "purr_soft": "loudnorm=I=-18:TP=-2:LRA=11"}
 
 def ff(args): subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
 def src(i): return os.path.join(RAW, f"fs{i}.mp3")
@@ -29,7 +31,9 @@ def peak_norm(path, target=-3.0):
 
 def simple(name, i, ss, t, fi, fo, mode):
     out = os.path.join(OUT, name + ".mp3"); tmp = out + ".wav"
-    hp = 20 if name.startswith("purr") else 80   # 呼嚕的基頻 25～150 Hz，切 80 Hz 會只剩嗡嗡的泛音
+    hp = 60 if name.startswith("purr") else 80   # 呼嚕：切 60 Hz 以下的轟聲，脈動與 60 Hz 以上的泛音留著，比 20 Hz 聽得清楚
+    if name.startswith("purr_soft"): mode = "purr_soft"
+    elif name.startswith("purr"): mode = "purr"
     chain = f"highpass=f={hp},afade=t=in:d={fi:.3f},afade=t=out:st={t - fo:.3f}:d={fo:.3f}"
     ff(["-ss", str(ss), "-t", str(t), "-i", src(i), "-ac", "1", "-ar", "44100", "-af", chain, tmp])
     ff(["-i", tmp, "-af", peak_norm(tmp) if mode == "peak" else LOUD[mode], "-ar", "44100", "-ac", "1", "-b:a", "128k", out]); os.remove(tmp)
@@ -55,13 +59,14 @@ def thunder(name, i, ss, t, mode):
     out = os.path.join(OUT, name + ".mp3"); tmp = out + ".wav"
     ff(["-ss", f"{ss:.2f}", "-t", str(t), "-i", src(i), "-ac", "1", "-ar", "44100",
         "-af", f"highpass=f=30,afade=t=in:d=0.05,afade=t=out:st={t - 2:.2f}:d=2", tmp])
-    I, TP = (-18, -1.5) if mode == "near" else (-27, -6)
+    I, TP = (-18, -1.5) if mode == "near" else (-22, -4)   # 遠雷 -27 跟配樂一起播聽不到（12-06），調到 -22，仍比近雷小
     ff(["-i", tmp, "-af", f"loudnorm=I={I}:TP={TP}:LRA=14", "-ar", "44100", "-ac", "1", "-b:a", "160k", out]); os.remove(tmp)
 
 # 打雷候選：(來源 id, 起點秒＝主雷起音前 0.15 秒, 長度秒, 近/遠)，起點由 tools/sfx_measure.py 量的主雷時間與起音推回
 THUNDER = {
     "thunder_old": {"a": ("760215", 0.65, 6, "near"), "b": ("534023", 0.65, 6, "near"), "c": ("717907", 0.40, 6, "near"), "d": ("574416", 2.65, 6, "near")},
     "thunder_new": {"a": ("574412", 2.10, 6, "near"), "b": ("505113", 0.55, 6, "near"), "c": ("732989", 0.80, 6, "near"), "d": ("717907", 0.40, 6, "near")},
+    "thunder_old2": {"a": ("717907", 0.75, 6, "near")},   # 舊家第二聲近雷：主雷在原檔 0.9 秒，從 0.75 秒剪，裁掉開頭空白
     "thunder_roll": {"a": ("581124", 0.30, 7, "far"), "b": ("350505", 3.20, 7, "far"), "c": ("581122", 21.70, 7, "far")},
 }
 
