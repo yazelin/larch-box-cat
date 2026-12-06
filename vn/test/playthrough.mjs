@@ -10,8 +10,8 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 // 素材載不到也算失敗：記下 mp3／webp 的 4xx、5xx 與連線失敗，順便記下播到哪些音效
-const bad = [], heard = new Set();
-page.on('response', r => { const u = r.url(); if (/\.(mp3|webp)(\?|$)/.test(u)) { if (r.status() >= 400) bad.push(r.status() + ' ' + u); const m = u.match(/(sfx|bgm)-(\w+)\.mp3/); if (m) heard.add(m[1] + '-' + m[2]); } });
+const bad = [], heard = new Set(), hosts = {}, other = new Set();
+page.on('response', r => { const u = r.url(); if (/\.(mp3|webp)(\?|$)/.test(u)) { const h = new URL(u).host; hosts[h] = (hosts[h] || 0) + 1; if (h !== 'cdn.jsdelivr.net') other.add(u.split('?')[0]); if (r.status() >= 400) bad.push(r.status() + ' ' + u); const m = u.match(/(sfx|bgm)-(\w+)\.mp3/); if (m) heard.add(m[1] + '-' + m[2]); } });
 const aborted = []; let logRef = null;  // 瀏覽器自己取消的串流請求（例如停掉配樂）不算載不到，但記下發生在紀錄第幾行之後
 page.on('requestfailed', r => { if (!/\.(mp3|webp)(\?|$)/.test(r.url())) return; const e = r.failure()?.errorText || '';
   if (/ERR_ABORTED/.test(e)) aborted.push(`第 ${logRef?.length ?? 0} 行之後（${logRef?.at(-1) || '開場'}）取消 ${r.url().split('/').pop()}`); else bad.push('失敗 ' + e + ' ' + r.url()); });
@@ -32,8 +32,8 @@ const state = async () => {
     const n = (vis(sp) && getComputedStyle(sp).visibility !== 'hidden' ? sp.textContent : '') || document.querySelector('.vn2-nameplate b')?.textContent || '';
     const x = (vis(tx) ? tx.textContent : '') || document.querySelector('.vn2-text')?.textContent || '';
     const btns = [...document.querySelectorAll('button')].filter(b => vis(b) && !b.hidden).map(b => b.textContent.replace(/\s/g, '')).filter(Boolean);
-    const bg = [...document.querySelectorAll('img,[style*="background-image"]')].map(e => e.src || e.style.backgroundImage).find(s => /(\/cg\/|\d_(?!ic_)[a-z]\w*\.webp)/.test(s || '')) || '';  // 本機 local/cg/<id>.webp；雲端 …/<數字>_<id>.webp
-    return { line: x ? (n ? n.trim() + '：' : '') + x.trim() : '', btns, bg: (bg.match(/(?:cg\/|\d_)([a-z]\w*)\.webp/) || [])[1] || '' };
+    const bg = [...document.querySelectorAll('img,[style*="background-image"]')].map(e => e.src || e.style.backgroundImage).find(s => /(\/cg\/|\/art\/web\/|\d_(?!ic_)[a-z]\w*\.webp)/.test(s || '')) || '';  // 本機 local/cg/<id>.webp；jsDelivr …/art/web/<id>.webp；雲端 …/<數字>_<id>.webp
+    return { line: x ? (n ? n.trim() + '：' : '') + x.trim() : '', btns, bg: (bg.match(/(?:cg\/|art\/web\/|\d_)([a-z]\w*)\.webp/) || [])[1] || '' };
   });
   return { line: parts.map(p => p.line).find(Boolean) || '', btns: parts.flatMap(p => p.btns), bg: parts.map(p => p.bg).find(Boolean) || '' };
 };
@@ -53,6 +53,17 @@ for (let step = 0; step < 3000; step++) {
     await page.waitForTimeout(7000); if (shots) await page.screenshot({ path: `${shots}/${mode}-endsite.png` });
     const fb = (await inFrames(() => { const e = document.getElementById('fb'); return e ? e.classList.contains('on') : null; })).find(x => x !== null);
     log.push(`[片尾內嵌頁 ${fb ? '退路（網站沒載入）' : '已載入'}]`);
+    const sf = page.frames().find(f => f.url().startsWith('https://yazelin.github.io/larch-box-cat/'));
+    if (sf) {  // 真正的公開站片尾頁：記網址，捲動看 scrollY 有沒有變
+      const y0 = await sf.evaluate(() => scrollY), el = await sf.frameElement(), bx = await el.boundingBox();
+      await page.mouse.move(640, 300); await page.mouse.wheel(0, 900); await page.waitForTimeout(1200);
+      const y1 = await sf.evaluate(() => scrollY), h = await sf.evaluate(() => document.documentElement.scrollHeight), bx1 = await el.boundingBox();
+      // 殼可能把 iframe 撐到內容全高、由外層捲：內頁 scrollY 加上 iframe 往上移的距離才是畫面實際捲了多少
+      const moved = Math.round((y1 - y0) + (bx.y - bx1.y));
+      log.push(`[片尾公開站 ${sf.url()}　畫面捲了 ${moved}px（內頁 scrollY ${y0}→${y1}、iframe 頂 ${Math.round(bx.y)}→${Math.round(bx1.y)}、頁高 ${h}）${moved > 0 ? '能捲' : '捲不動'}]`);
+      if (moved <= 0) failed = '片尾公開站捲不動';
+      if (shots) await page.screenshot({ path: `${shots}/${mode}-endsite-scrolled.png` });
+    } else { log.push('[片尾沒有載入 yazelin.github.io 的公開站]'); failed = '片尾沒有顯示公開站'; }
     if (s.btns.some(b => EXTRA.test(b))) log.push('[片尾頁上看得到 Larch 的鈕：' + s.btns.filter(b => EXTRA.test(b)).join('、') + ']');
     await clickText(/^結束$/); log.push('[按 結束]'); await page.waitForTimeout(3000);
     if (shots) await page.screenshot({ path: `${shots}/${mode}-after-end.png` }); continue;
@@ -73,6 +84,8 @@ const lines = log.filter(l => !l.startsWith('['));
 console.log(log.join('\n'));
 if (bad.length) { failed = (failed ? failed + '；' : '') + `素材載不到 ${bad.length} 個`; console.log(bad.join('\n')); }
 if (aborted.length) console.log('瀏覽器取消（不算失敗）：\n' + aborted.join('\n'));
+console.log('webp／mp3 來源網域：' + JSON.stringify(hosts));
+if (other.size) console.log('不是 jsDelivr 的 webp／mp3：\n  ' + [...other].join('\n  '));
 console.log(`載到的音檔 ${heard.size} 個：${[...heard].sort().join(' ')}`);
 if (failed) ended = false;
 console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? '走到片尾，按一次結束就回標題' : '卡住：' + last)}`);
