@@ -1,0 +1,122 @@
+{
+ "request": {
+  "title": "第一個上車的是我",
+  "description": "一隻橘貓的兩次搬家：第一次，一家人搬走，她被留在空屋；第二次，她在收容所的紙箱裡被一個新主人選中，連箱子一起帶回家。\n\n約 26 分鐘，整部是貓的旁白，畫成小朋友的蠟筆畫。玩家有五個地方要自己動手，其中三次按的都是同一顆鈕：「爬進紙箱」。第一次她被抱出來，最後一次她自己爬進去。\n\n故事改編自真實新聞：新北土城有房客搬家時只帶走品種貓，把兩隻混種貓留在屋裡，其中一隻沒有活下來。這部作品獻給那隻沒能等到新家的貓。片尾附上農業部的全國收容數字，和想認養、想捐物資時可以去哪裡。\n\n貓叫、呼嚕、打雷這些聲音都是真實錄音。每一則新聞的出處、製作過程和完整劇情，放在公開站：https://yazelin.github.io/larch-box-cat/\n\nLarch 第五屆創作者挑戰《搬家》參賽作品。",
+  "coverUrl": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537891672_store_cover-16x9.webp",
+  "screenshots": [
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537906303_store_shot1-A11-007.webp",
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537920283_store_shot2-C1-010.webp",
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537934403_store_shot3-D5-008.webp",
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537948634_store_shot4-E5b-001.webp",
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537962856_store_shot5-E7-002.webp",
+   "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537977464_store_shot6-C2c-001.webp"
+  ],
+  "tags": [
+   "搬家",
+   "貓",
+   "領養",
+   "真實改編",
+   "感人",
+   "溫馨",
+   "蠟筆",
+   "完結"
+  ],
+  "aiUsage": "heavy",
+  "updateNote": "第一版上架。一隻橘貓兩次搬家的故事，約 26 分鐘，五個互動，改編自真實新聞。",
+  "eventId": "creator-challenge-2026-12"
+ },
+ "response": {
+  "updated": false,
+  "game": {
+   "id": "db9de0c0-42f2-4100-8924-ee0490468640",
+   "authorName": "林亞澤",
+   "title": "第一個上車的是我",
+   "description": "一隻橘貓的兩次搬家：第一次，一家人搬走，她被留在空屋；第二次，她在收容所的紙箱裡被一個新主人選中，連箱子一起帶回家。\n\n約 26 分鐘，整部是貓的旁白，畫成小朋友的蠟筆畫。玩家有五個地方要自己動手，其中三次按的都是同一顆鈕：「爬進紙箱」。第一次她被抱出來，最後一次她自己爬進去。\n\n故事改編自真實新聞：新北土城有房客搬家時只帶走品種貓，把兩隻混種貓留在屋裡，其中一隻沒有活下來。這部作品獻給那隻沒能等到新家的貓。片尾附上農業部的全國收容數字，和想認養、想捐物資時可以去哪裡。\n\n貓叫、呼嚕、打雷這些聲音都是真實錄音。每一則新聞的出處、製作過程和完整劇情，放在公開站：https://yazelin.github.io/larch-box-cat/\n\nLarch 第五屆創作者挑戰《搬家》參賽作品。",
+   "coverUrl": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537891672_store_cover-16x9.webp",
+   "tags": [
+    "搬家",
+    "貓",
+    "領養",
+    "真實改編",
+    "感人",
+    "溫馨",
+    "蠟筆",
+    "完結"
+   ],
+   "contentRating": "general",
+   "publishedAt": "2026-12-06T06:20:30.557Z",
+   "updatedAt": "2026-12-06T06:20:30.557Z",
+   "releaseNumber": 1,
+   "updateLog": [
+    {
+     "id": "ecae6e3b-8100-4349-9294-b0025ff05b62",
+     "version": "1",
+     "note": "第一版上架。一隻橘貓兩次搬家的故事，約 26 分鐘，五個互動，改編自真實新聞。",
+     "publishedAt": "2026-12-06T06:20:30.557Z"
+    }
+   ],
+   "remixable": false,
+   "visibility": "public",
+   "eventId": "creator-challenge-2026-12",
+   "eventSubmittedAt": "2026-12-06T06:20:30.557Z",
+   "aiUsage": "heavy",
+   "screenshots": [
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537906303_store_shot1-A11-007.webp",
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537920283_store_shot2-C1-010.webp",
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537934403_store_shot3-D5-008.webp",
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537948634_store_shot4-E5b-001.webp",
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537962856_store_shot5-E7-002.webp",
+    "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09/1796537977464_store_shot6-C2c-001.webp"
+   ],
+   "chapterMode": "split",
+   "publishedBoardIds": [
+    "board-main"
+   ],
+   "startBoardId": "board-main",
+   "eventLateSubmission": false,
+   "passwordRequired": false,
+   "official": false,
+   "chapters": [
+    {
+     "id": "board-main",
+     "name": "第一個上車的是我",
+     "nodeCount": 437,
+     "kind": "story",
+     "coverUrl": "https://cdn.jsdelivr.net/gh/yazelin/larch-box-cat@assets-cg-a-aa54d01d15/art/web/a_draw.webp",
+     "views": 0,
+     "plays": 0,
+     "likes": 0,
+     "liked": false,
+     "comments": 0,
+     "followers": 0,
+     "followed": false
+    }
+   ],
+   "views": 0,
+   "plays": 0,
+   "likes": 0,
+   "liked": false,
+   "gameFollowers": 0,
+   "gameFollowed": false,
+   "authorFollowers": 15,
+   "authorFollowed": false,
+   "favorites": 0,
+   "favorited": false,
+   "comments": 0,
+   "languages": [
+    "zh-Hant"
+   ],
+   "playMinutes": 44,
+   "danmaku": 0,
+   "authorAvatar": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/avatars/4b51ee0e-5334-5f5b-bcd4-1d798536267a/1794311371931_________________________.png",
+   "authorHandle": "yaze",
+   "mine": true,
+   "projectId": "project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09",
+   "project": {
+    "id": "project-db1e0b7d-10f5-4a3c-b4b4-38af2c28cc09",
+    "name": "第一個上車的是我",
+    "省略": "回應附帶整份專案（卡片、連線），存檔時拿掉"
+   }
+  }
+ }
+}
