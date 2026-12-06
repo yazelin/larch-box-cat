@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 __pycache__/
 review/
 # 原始圖、候選圖、參考圖、試畫（都是大 PNG；遊戲與公開站用 art/web、art/ui/web 的 WebP）
