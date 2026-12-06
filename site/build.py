@@ -8,7 +8,7 @@ from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S, D = os.path.join(R, "site"), os.path.join(R, "site/dist")
 ap = argparse.ArgumentParser()
-ap.add_argument("--play", default="https://larch.ink/games/yaze/db9de0c0-42f2-4100-8924-ee0490468640")
+ap.add_argument("--play", default="https://yazelin-box-cat.larch.games")
 ap.add_argument("--site", default="https://yazelin.github.io/larch-box-cat/")
 args = ap.parse_args()
 os.makedirs(os.path.join(D, "img"), exist_ok=True)
