@@ -12,7 +12,9 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 // 素材載不到也算失敗：記下 mp3／webp 的 4xx、5xx 與連線失敗，順便記下播到哪些音效
 const bad = [], heard = new Set();
 page.on('response', r => { const u = r.url(); if (/\.(mp3|webp)(\?|$)/.test(u)) { if (r.status() >= 400) bad.push(r.status() + ' ' + u); const m = u.match(/(sfx|bgm)-(\w+)\.mp3/); if (m) heard.add(m[1] + '-' + m[2]); } });
-page.on('requestfailed', r => { if (/\.(mp3|webp)(\?|$)/.test(r.url())) bad.push('失敗 ' + (r.failure()?.errorText || '') + ' ' + r.url()); });
+const aborted = []; let logRef = null;  // 瀏覽器自己取消的串流請求（例如停掉配樂）不算載不到，但記下發生在紀錄第幾行之後
+page.on('requestfailed', r => { if (!/\.(mp3|webp)(\?|$)/.test(r.url())) return; const e = r.failure()?.errorText || '';
+  if (/ERR_ABORTED/.test(e)) aborted.push(`第 ${logRef?.length ?? 0} 行之後（${logRef?.at(-1) || '開場'}）取消 ${r.url().split('/').pop()}`); else bad.push('失敗 ' + e + ' ' + r.url()); });
 await page.goto(URL0); await page.waitForTimeout(6000);
 const pf = () => page.frames().find(f => f.url().includes('/play/')) || page.mainFrame();
 // 自訂標題與對話框在 srcdoc iframe 裡（vn/ui/），所以每個 frame 都要找
@@ -35,7 +37,7 @@ const state = async () => {
   });
   return { line: parts.map(p => p.line).find(Boolean) || '', btns: parts.flatMap(p => p.btns), bg: parts.map(p => p.bg).find(Boolean) || '' };
 };
-const log = []; let endDone = false; let last = '', same = 0, ended = false, choices = 0, lastBg = '', failed = '', blackT = 0;
+const log = []; logRef = log; let endDone = false; let last = '', same = 0, ended = false, choices = 0, lastBg = '', failed = '', blackT = 0;
 const EXTRA = /套用結果並繼續|結束小遊戲|略過小遊戲/;  // 片尾按一次「結束」就要走，Larch 自己的第二顆鈕出現就算失敗
 for (let step = 0; step < 3000; step++) {
   const s = await state();
@@ -70,6 +72,7 @@ for (let step = 0; step < 3000; step++) {
 const lines = log.filter(l => !l.startsWith('['));
 console.log(log.join('\n'));
 if (bad.length) { failed = (failed ? failed + '；' : '') + `素材載不到 ${bad.length} 個`; console.log(bad.join('\n')); }
+if (aborted.length) console.log('瀏覽器取消（不算失敗）：\n' + aborted.join('\n'));
 console.log(`載到的音檔 ${heard.size} 個：${[...heard].sort().join(' ')}`);
 if (failed) ended = false;
 console.log(`\n模式 ${mode}　句數 ${lines.length}　選擇 ${choices}　${failed || (ended ? '走到片尾，按一次結束就回標題' : '卡住：' + last)}`);
