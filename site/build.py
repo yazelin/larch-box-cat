@@ -88,9 +88,9 @@ for page in ("index", "end"):
 INDEX = open(os.path.join(S, "index.src.html"), encoding="utf-8").read()
 STYLE = re.search(r"<style>.*?</style>", INDEX, re.S).group(0)
 ACTS = [("a", "第一幕　舊家", "A"), ("b", "第二幕　空屋", "B"), ("c", "第三幕　收容所", "C"), ("d", "第四幕　被選中", "D"),
-        ("e", "第五幕　新家的第一個星期", "E"), ("f", "第六幕　一年後，又搬家了", "F"), ("end", "片尾", "END")]
+        ("e", "第五幕　新家的第一個星期", "E"), ("f", "第六幕　一年後，又搬家了", "F"), ("x", "If Bad End　如果那天早上", "X"), ("end", "片尾", "END")]
 NAMES = {"小芽": "小芽", "媽媽": "小芽的媽媽", "爸爸": "小芽的爸爸", "阿嬤": "阿嬤", "志工": "早上來的人", "來看貓的人": "來看貓的人", "新主人": "蹲很久的人"}
-PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。"}
+PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。", "dark": "好黑。"}
 
 def scenes():
     out, cur = [], None
@@ -141,6 +141,7 @@ for k, (slug, name, pre) in enumerate(ACTS):
     prev = f'<a href="{ACTS[k-1][0]}.html">← {html.escape(ACTS[k-1][1])}</a>' if k else '<a href="../index.html">← 作品介紹</a>'
     nxt = f'<a href="{ACTS[k+1][0]}.html">{html.escape(ACTS[k+1][1])} →</a>' if k + 1 < len(ACTS) else '<a href="../making.html">製作手記 →</a>'
     body.append(f'<p class="note small">第三幕的「縮回去」和「聞一下」兩邊都照劇本順序列出；實際玩的時候只會走到你選的那一邊。</p>' if slug == "c" else "")
+    body.append('<p class="note small">這一頁是 1.1 版加的 If Bad End，在第六幕最後的全黑畫面選「如果那天早上……」才會走到。裡面有結局，建議玩過再看。</p>' if slug == "x" else "")
     body.append(f'<nav class="pager">{prev}{nxt}</nav></section>')
     write(f"story/{slug}.html", page(name, "".join(body), "../"))
 
