@@ -26,7 +26,7 @@ def collect():
     for p in sorted((ROOT / "art/web").glob("*.webp")):
         n = p.stem
         if n.endswith("_ref"): continue           # 定裝參考圖不上線
-        g = "cg-" + (n[0] if n[0] in "abcdef" and n[1] == "_" else "end")
+        g = "cg-" + (n[0] if n[0] in "abcdefx" and n[1] == "_" else "end")
         groups.setdefault(g, []).append(p)
     groups["ui"] = sorted((ROOT / "art/ui/web").glob("*.webp"))
     groups["bgm"] = sorted((ROOT / "audio/out").glob("bgm-*.mp3"))

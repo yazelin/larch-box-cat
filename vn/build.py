@@ -13,7 +13,7 @@ TITLE = "第一個上車的是我"
 DESC = "一隻被搬家留下的橘貓，從一個紙箱，搬到另一個紙箱。改編自幾則真實的新聞。"
 NAMES = {"小芽": "小芽", "媽媽": "小芽的媽媽", "爸爸": "小芽的爸爸", "阿嬤": "阿嬤", "志工": "早上來的人", "來看貓的人": "來看貓的人", "新主人": "蹲很久的人"}
 CHAR_IDS = {"小芽": "xiaoya", "媽媽": "mom", "爸爸": "dad", "阿嬤": "grandma", "志工": "volunteer", "來看貓的人": "visitor", "新主人": "adopter"}
-PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。"}
+PROMPTS = {"box": "箱子開著，裡面空空的。", "trust": "那隻手就在箱子旁邊。", "hide": "雷又響了。", "dark": "好黑。"}
 VARS = ("trust", "shy")
 SITE_REMOTE = "https://yazelin.github.io/larch-box-cat/"   # 公開站正式網址（GitHub Pages），上線前 iframe 讀不到，殼會顯示退路
 SITE_LOCAL = "http://127.0.0.1:5190/"                      # 本機驗證：site/dist 用 python3 -m http.server 5190 起站
@@ -73,6 +73,8 @@ def parse(path):
             elif k == "set":
                 var, _, num = v.partition("+")
                 items.append(("set", var.strip(), int(num or 1)))
+            elif k == "fade":
+                items.append(("fade", int(v)))
             elif k == "look":
                 items.append(("look",))
             elif k == "site":
@@ -120,6 +122,8 @@ def compile_project(scenes, A):
                 cur_cg = A.get(f"cg/{it[1]}", "")
             elif k in ("bgm", "sfx"):
                 pend[k] = A.get(f"{k}/{it[1]}", "")
+            elif k == "fade":
+                pend["trans"] = it[1]
             elif k == "set":
                 pend["set"].append({"kind": "add", "variable": it[1], "value": it[2]})
             elif k == "if":

@@ -524,6 +524,89 @@
    "id": "end_black",
    "refs": [],
    "prompt": "This picture contains no scene and no subject at all: it is a close, flat, straight-on scan of a single sheet of white drawing paper that a child has completely scribbled over with a black wax crayon, edge to edge, as if blacking out the page. Many overlapping back-and-forth crayon strokes in slightly different directions, waxy texture with faint shine, the bumpy paper grain showing through the black, and a few thin uneven slivers of white paper peeking through between strokes and along the edges. About nine tenths of the sheet is black. The whole sheet is one even field of black crayon scribbles, like a night with nothing in it. (Ignore the instructions about references, people and the cat for this picture.)"
+  },
+  {
+   "id": "x_towel",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/a_note.png",
+    "art/cg/c_morning.png"
+   ],
+   "prompt": "Morning in a shelter, seen from inside a cage at cat height. A volunteer's two hands in purple sleeves lift a rolled-up old towel out of the cage: it is the same striped towel as the one inside the box in the third reference image. From one fold of this towel a small corner of folded white paper clearly sticks out. A fresh plain new towel of solid light green lies ready beside the open cardboard box. The orange tabby cat sits in her box and watches the old towel go. Cool blue walls, warm morning light falling on the white paper corner. The volunteer's sleeves are purple. The orange cat's mouth is closed, a small quiet unsure expression, eyes looking up at the towel being taken away."
+  },
+  {
+   "id": "x_pass",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_crouch.png"
+   ],
+   "prompt": "Seen from inside a shelter cage through its vertical metal bars, the same cage as the third reference image. Outside the bars a person is standing up and walking past toward the right edge of the picture, seen only from the waist down plus one hanging arm: bright sunflower yellow sleeve, blue jeans, purple and white sneakers, one foot already lifted in a step, half of the person already gone past the frame edge. The bars and the cage door are completely bare. In the near foreground the orange tabby cat stays low inside her cardboard box, only eyes and ears showing, facing the bars. Cool blue shelter colors, the soft yellow light moving away with the person. The cat's box stands on a raised wooden shelf inside the cage, in the middle height of the picture. A plain new towel, one single solid pale light green colour with no stripes, lies inside the cat's cardboard box and hangs clearly over the front rim of the box, large and easy to notice."
+  },
+  {
+   "id": "x_bluecage",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/d_car.png",
+    "art/cg/d_crouch.png"
+   ],
+   "prompt": "Seen from inside a shelter cage through vertical metal bars. There is exactly ONE orange tabby cat in the whole picture: she sits on a raised wooden shelf at the left, seen completely from behind, only the back of her head, both drooping ears, her striped back and her tail curled beside her; she looks toward the far door. Far down the corridor at the upper right a person walks away toward a bright open door, seen from the chest down with the back to us: bright sunflower yellow sleeves, blue jeans, purple and white sneakers. One hand carries the sky-blue plastic pet carrier from the third reference image; through its wire grille peeks a small grey and white cat. The bottom 40 percent of the picture is only bare grey-blue floor behind the bars. Cool grey-blue colors inside, warm light only around the far door."
+  },
+  {
+   "id": "x_thunder",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/c_box.png"
+   ],
+   "prompt": "Night in the shelter, the same cage as the third reference image. A big yellow lightning bolt flashes in a high window. The orange tabby cat is curled very small at the bottom of her open cardboard box, ears flat, eyes wide, looking straight up at the empty opening of the box, short wobbly lines around her showing that she trembles. Above the box and all around the cage there is only empty dark blue night. She is completely alone in the picture. The box with the cat stands high up in the picture; the bottom 40 percent holds nothing important. A plain new towel, one single solid pale light green colour with no stripes, lies inside the cat's cardboard box and hangs clearly over the front rim of the box, large and easy to notice."
+  },
+  {
+   "id": "x_night",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/c_neighbors.png"
+   ],
+   "prompt": "Night in the shelter, the same two side-by-side cages as the third reference image, separated by a wire mesh wall. In the left cage the orange tabby cat lies pressed flat against the mesh with her back, eyes closed, calm, thin. The right cage is filled by one big soft rounded patch of dense black crayon scribble pressed against the mesh from the other side, warm and furry at the edges, with no face, no eyes, no ears and no markings at all. A faint warm orange glow where the black touches her back. Dark blue night, a little moonlight. The cardboard box behind the orange cat has a plain solid light green towel draped over it: one single colour, pale green, with no stripes at all. The only living things are the orange cat and the black shape. The area above the cages holds only plain dark blue night, moonbeams and the window; the floor in front and at both sides of the cages is empty. Both cages stand on a raised wooden bench, so both cats are in the middle of the picture."
+  },
+  {
+   "id": "x_star",
+   "refs": [
+    "art/cg/end_black.png",
+    "art/cg/meitan_ref.png"
+   ],
+   "prompt": "Disregard the earlier instructions about the cat and the style reference images. This picture is the same sheet as the first reference image: white drawing paper completely scribbled over with black wax crayon, edge to edge, same strokes and same paper grain. In the centre of the black there is one very small white star-shaped patch, the same shape as the star on the black cat's chest in the second reference image, drawn with soft furry white crayon strokes. The strokes of black around the star curve gently like soft fur. Everything else is plain black crayon."
+  },
+  {
+   "id": "x_paper",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/note_closeup.png",
+    "art/cg/a_note.png",
+    "art/cg/c_emptycage.png"
+   ],
+   "prompt": "Exception to the no-text rule: the paper scraps carry pieces of the handwriting from the SECOND reference image, which is the child's original note. Daytime in the shelter laundry corner, no people and no cats. The old striped towel from the third reference image hangs freshly washed on a small wooden drying rack. Behind it at the right stands an empty cage with its door open and an empty cardboard box inside. That note was washed with the towel and fell apart: stuck on the towel are four large ragged scraps of wet, wrinkled, grey-stained white paper with fuzzy torn edges and slightly blurred crayon. Copy the handwriting and drawing exactly from the second reference image, same characters, same crayon colours: scrap 1 shows exactly the two characters 打雷 in purple crayon; scrap 2 shows exactly ㄅㄠˋ她 (the bopomofo and the character, as in the second line of the note) in blue crayon; scrap 3 shows exactly the name 小芽 in orange crayon; scrap 4 shows the torn half of the little drawing of the girl with a pigtail hugging the orange cat. These are the only writing in the picture. The scraps are big and easy to read, spread apart on the towel, all between 15 and 62 percent of the picture height. A few tiny blank paper crumbs lie on the floor."
+  },
+  {
+   "id": "x_box",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/c_box.png"
+   ],
+   "prompt": "A small cage in a shelter, cage door closed, metal bars in front. Inside on a blue striped blanket sits an open cardboard box, and the orange tabby cat hides inside it with only her eyes and ear tips peeking over the edge. Cool blue and grey colors, one warm yellow patch of light on the box. A plain new towel, one single solid pale light green colour with no stripes, lies inside the cat's cardboard box and hangs clearly over the front rim of the box, large and easy to notice. Keep the same scene, framing, colours and mood as the third reference image; the only difference is the light green towel in the box."
+  },
+  {
+   "id": "x_feed",
+   "refs": [
+    "art/test/t1b_old_home_childlike.png",
+    "art/cg/cat_ref.png",
+    "art/cg/c_feed.png"
+   ],
+   "prompt": "Close view: a volunteer sits on the floor outside an open shelter cage; her hand in a purple sleeve reaches in with a little bit of wet food on one fingertip, held still in front of a cardboard box. The orange tabby cat, thin and sad, peeks her nose out of the box toward the fingertip. Cool blue colors, warm light on the fingertip and the cat's face. The volunteer's sleeves are purple. A plain new towel, one single solid pale light green colour with no stripes, lies inside the cat's cardboard box and hangs clearly over the front rim of the box, large and easy to notice. Keep the same scene, framing, colours and mood as the third reference image; the only difference is the light green towel in the box. Layout change: the cardboard box with the cat stands raised on a low wooden stool, and the volunteer's hand is raised to it, so that the box, the whole green towel and the cat are all between 15 and 58 percent of the picture height; the bottom 40 percent is only the stool legs, knees and floor."
   }
  ]
 }

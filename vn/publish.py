@@ -8,6 +8,10 @@ KEY = open(os.path.expanduser("~/.config/larch/key")).read().strip()
 ev = json.load(urllib.request.urlopen(urllib.request.Request(f"https://larch.ink/api/events/{EVENT}", headers={"User-Agent": "Mozilla/5.0"}), timeout=60))
 assert ev["event"]["id"] == EVENT and ev["event"]["edition"] == 5 and ev["phase"] == "open", ("活動不在收件", ev["event"].get("id"), ev.get("phase"))
 M = json.load(open(os.path.join(V, "store_media.json")))
+# 版本號與更新說明取 CHANGELOG.md 最上面一節；送出前先整段印出來看
+VERSION, NOTE = open(os.path.join(R, "CHANGELOG.md"), encoding="utf-8").read().split("\n## ")[1].split("\n", 1)
+NOTE = NOTE.strip()
+print(VERSION, NOTE, sep="\n")
 body = {
     "title": "第一個上車的是我",
     "description": open(os.path.join(R, "docs/store.md"), encoding="utf-8").read().strip(),
@@ -15,7 +19,8 @@ body = {
     "screenshots": [M[k]["url"] for k in sorted(M) if k.startswith("shot")],
     "tags": ["搬家", "貓", "領養", "真實改編", "感人", "溫馨", "蠟筆", "完結"],
     "aiUsage": "heavy",
-    "updateNote": "第一版上架。一隻橘貓兩次搬家的故事，約 26 分鐘，五個互動，改編自真實新聞。",
+    "version": VERSION,
+    "updateNote": NOTE,
     "eventId": EVENT,
 }
 assert len(body["screenshots"]) == 6 and len(body["tags"]) <= 8
