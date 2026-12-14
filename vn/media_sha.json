@@ -1,8 +1,8 @@
 {
- "local/audio/bgm-bgm_empty.mp3": "4ef448e42689d85d1134e93f0a5c49899d9d6b0e",
- "local/audio/bgm-bgm_home.mp3": "f2cd0c290f1658b76d9671b6d70ae12b9c70ed21",
- "local/audio/bgm-bgm_new.mp3": "703976c3c497dab8909afb3e6f77886ae2757486",
- "local/audio/bgm-bgm_shelter.mp3": "bd785c638307286a4137e6dfbe715dfef69aa4b0",
+ "local/audio/bgm-bgm_empty.mp3": "01026f693b60ecbeb3109d3a3a3bc838a3049b7e",
+ "local/audio/bgm-bgm_home.mp3": "e859c5f1b179df080222c236a96a8282f12e1e7c",
+ "local/audio/bgm-bgm_new.mp3": "443a4c023a39a46b8fd3b4cfd6bd1b41068ce214",
+ "local/audio/bgm-bgm_shelter.mp3": "269e2ecaed0d623d4ca8b679ffc2f8d756c8cfde",
  "local/cg/a_boxes.webp": "3038646bb7ba58f81b74ad1ad7aa0e584e0bf8c8",
  "local/cg/a_carrier.webp": "23818e6713e12a320b7b134758401817f695f798",
  "local/cg/a_climb.webp": "21e1b0fd230e7238982381d74960319ba2548355",
@@ -83,7 +83,7 @@
  "local/cg/f_lift.webp": "d8fa48613d3aa14d2e1b057fd929aef69328b03a",
  "local/cg/f_mybox.webp": "b24bce1edab4ad8326c891d08d97bb39fdfe29e5",
  "local/cg/f_newhome.webp": "cff1e6c840d82ab1994f987d59cb44a5112e88ab",
- "local/audio/bgm-bgm_new_in.mp3": "68f4321cd6028ac32e601e1bea1616c76d2f30c6",
+ "local/audio/bgm-bgm_new_in.mp3": "fb4f5081a7282856953fd096a80101d0b423f172",
  "local/audio/sfx-thunder_new.mp3": "7196cee3888ab5a1f3d6f6c1d2182eb18f3ff6fc",
  "local/audio/sfx-thunder_old.mp3": "18a2ca3660136ed315c8e5acc222462e55e60284",
  "local/audio/sfx-thunder_roll.mp3": "2deec1c266a5025944a6ecee6e660c59c2f9fc13",
@@ -94,5 +94,14 @@
  "local/audio/sfx-heartbeat.mp3": "d77399a7baf8df8e5fdc3ecf2732d4fee72c83fe",
  "local/audio/sfx-knock.mp3": "c360d3110c7c6160b130321a6fce13b93e01616e",
  "local/audio/sfx-thunder_long.mp3": "10defc7c8a0e6a334f19caf54b3719c8c9e6611a",
- "local/audio/sfx-thunder_long2.mp3": "6f40a2a5f8ac71de3f2f70d5efe1516828b7eb72"
+ "local/audio/sfx-thunder_long2.mp3": "6f40a2a5f8ac71de3f2f70d5efe1516828b7eb72",
+ "local/cg/x_bluecage.webp": "0d4ccda1c1f2daa5133af2b1a939acb9698dd9ec",
+ "local/cg/x_box.webp": "7bccc7d60c1066d060f2dcbf5cc8f246f0c48b1d",
+ "local/cg/x_feed.webp": "62b4126aa2e029ba4bc3c15b09c35a5f0e7ead1b",
+ "local/cg/x_night.webp": "0c00c2a6e0dfa125639c3d61dd783c07f00b5120",
+ "local/cg/x_paper.webp": "5046a4cd1591237eac3ce57e16e096033cf6d2a1",
+ "local/cg/x_pass.webp": "cbdfeb140be323d217d2bdd453695ff2e43d7b19",
+ "local/cg/x_star.webp": "f89c5713badff2ca6e6e552abe10b9ea74119e22",
+ "local/cg/x_thunder.webp": "101bac008d44a05df4d4aa1549d2bcf71a26e006",
+ "local/cg/x_towel.webp": "f6ba15d045ef5cb0cf3206a86a437340d645d47f"
 }
